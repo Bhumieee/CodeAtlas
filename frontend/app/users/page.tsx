@@ -70,7 +70,7 @@ export default function UsersPage() {
             <article key={person.id} className="rp-card rp-user-card">
               <span className="rp-avatar">{person.username.slice(0, 1).toUpperCase()}</span>
               <h2><Link href={`/users/${person.username}`}>@{person.username}</Link></h2>
-              <p>{person.bio || 'Developer on RepoPilot.'}</p>
+              <p>{person.bio || 'Developer on CodeAtlas.'}</p>
               <p className="rp-muted">{person.followers_count} followers · {person.following_count} following</p>
               {person.skills.length > 0 && <div className="rp-tags">{person.skills.map((skill) => <span className="rp-tag" key={skill}>{skill}</span>)}</div>}
               {user && <button className={`rp-button ${person.is_following ? 'rp-button-secondary' : 'rp-button-primary'}`} onClick={() => void toggleFollow(person)}>{person.is_following ? 'Following' : 'Follow'}</button>}

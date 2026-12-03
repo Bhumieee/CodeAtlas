@@ -288,7 +288,7 @@ export default function RepositoryAnalyzer({ initialRepo = '' }: { initialRepo?:
         </section>}
 
         {!loading && analysis && <RepositoryDashboard analysis={analysis} activeTab={activeTab} onOpenTab={openTab} />}
-        <footer className="rp-footer repo-footer"><span>Repository data provided by GitHub’s public API.</span><Link href="/">Back to RepoPilot</Link></footer>
+        <footer className="rp-footer repo-footer"><span>Repository data provided by GitHub’s public API.</span><Link href="/">Back to CodeAtlas</Link></footer>
       </main>
     </>
   )

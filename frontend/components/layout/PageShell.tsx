@@ -17,7 +17,7 @@ export default function PageShell({
       <main className="rp-page">
         <div className="rp-page-heading">
           <div>
-            <p className="section-label">RepoPilot workspace</p>
+            <p className="section-label">CodeAtlas workspace</p>
             <h1>{title}</h1>
             <p className="rp-page-description">{description}</p>
           </div>

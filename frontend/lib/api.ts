@@ -138,7 +138,7 @@ export async function api<T>(path: string, init: RequestInit = {}, retry = true)
   try {
     response = await fetch(`${API_URL}${path}`, { ...init, headers, credentials: 'include', cache: 'no-store' })
   } catch {
-    throw new Error(`Could not reach the RepoPilot server at ${API_URL}. Start the backend and try again.`)
+    throw new Error(`Could not reach the CodeAtlas server at ${API_URL}. Start the backend and try again.`)
   }
   if (response.status === 401 && retry && typeof window !== 'undefined') {
     const renewed = await refreshAccessToken()

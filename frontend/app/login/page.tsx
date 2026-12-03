@@ -33,7 +33,7 @@ export default function LoginPage() {
       <main className="rp-auth-wrap">
         <section className="rp-card rp-auth-card">
           <p className="section-label">Welcome back</p>
-          <h1>Sign in to RepoPilot</h1>
+          <h1>Sign in to CodeAtlas</h1>
           <p className="rp-page-description">Pick up where you left off with your projects and community.</p>
           <form className="rp-form" onSubmit={submit}>
             <label>Email address<input name="email" type="email" autoComplete="email" required /></label>
@@ -41,7 +41,7 @@ export default function LoginPage() {
             {error && <p className="rp-error" role="alert">{error}</p>}
             <button className="rp-button rp-button-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           </form>
-          <p className="rp-form-foot">New to RepoPilot? <Link href="/register">Create an account</Link></p>
+          <p className="rp-form-foot">New to CodeAtlas? <Link href="/register">Create an account</Link></p>
         </section>
       </main>
     </>

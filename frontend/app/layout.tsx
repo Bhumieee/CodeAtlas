@@ -3,7 +3,7 @@ import { AuthProvider } from './providers'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'RepoPilot — Understand a GitHub Repository Before You Dive In',
+  title: 'CodeAtlas — Understand a GitHub Repository Before You Dive In',
   description:
     'Paste a public GitHub repository URL to explore its README, languages, source tree, dependencies, contributors, releases, and recent commits.',
   keywords: [
@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     'source tree', 'repository activity', 'developer tools',
   ],
   openGraph: {
-    title: 'RepoPilot — GitHub Repository Overview',
+    title: 'CodeAtlas — GitHub Repository Overview',
     description: 'Explore repository structure, dependencies, documentation, and activity from one link.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'RepoPilot — Repository Intelligence',
+    title: 'CodeAtlas — Repository Intelligence',
     description: 'Get a practical overview of any public GitHub repository.',
   },
 }

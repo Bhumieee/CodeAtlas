@@ -12,24 +12,27 @@ export default function AppHeader() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark')
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('repopilot_theme')
+    const saved = window.localStorage.getItem('codeatlas_theme')
     const next = saved === 'light' ? 'light' : 'dark'
-    setTheme(next)
-    document.documentElement.dataset.theme = next
+    const frame = window.requestAnimationFrame(() => {
+      setTheme(next)
+      document.documentElement.dataset.theme = next
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [])
 
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark'
     setTheme(next)
     document.documentElement.dataset.theme = next
-    window.localStorage.setItem('repopilot_theme', next)
+    window.localStorage.setItem('codeatlas_theme', next)
   }
 
   return (
     <header className="rp-header">
       <Link href="/" className="rp-brand">
         <span className="rp-brand-mark"><Compass size={19} /></span>
-        <span>Repo<span className="gradient-text">Pilot</span></span>
+        <span>Code<span className="gradient-text">Atlas</span></span>
       </Link>
       <nav className="rp-nav" aria-label="Main navigation">
         <Link href="/analyze">Analyze a repo</Link>

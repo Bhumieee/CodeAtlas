@@ -102,7 +102,7 @@ export default function ProfilePage() {
                   <span className="rp-profile-sync"><span /> Synced</span>
                 </div>
                 <p className="rp-profile-handle">@{profile.username}</p>
-                <p className="rp-profile-role">RepoPilot developer</p>
+                <p className="rp-profile-role">CodeAtlas developer</p>
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export default function ProfilePage() {
             {projectFormOpen && (
               <form className="rp-card rp-form rp-project-form rp-profile-add-project" onSubmit={addProject}>
                 <h3>Add a GitHub project</h3>
-                <label>Project name<input name="title" required maxLength={255} placeholder="e.g. RepoPilot" /></label>
+                <label>Project name<input name="title" required maxLength={255} placeholder="e.g. CodeAtlas" /></label>
                 <label>Description<textarea name="description" rows={3} maxLength={2000} placeholder="What does this project do?" /></label>
                 <label>GitHub repository URL<input name="github_url" type="url" required placeholder="https://github.com/username/project" /></label>
                 <button className="rp-button rp-button-primary" disabled={savingProject}>{savingProject ? 'Adding…' : 'Add project to profile'}</button>

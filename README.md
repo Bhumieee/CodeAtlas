@@ -1,5 +1,5 @@
 <p align="center">
-  <h1 align="center">🧭 RepoPilot</h1>
+  <h1 align="center">🧭 CodeAtlas</h1>
   <p align="center">
     <strong>Understand a GitHub Repository Before You Dive In.</strong>
   </p>
@@ -20,15 +20,15 @@
 
 ## 📖 About
 
-**RepoPilot** helps developers evaluate public GitHub repositories before they clone, adopt, or contribute to them. Paste a repository URL to get its README, language breakdown, source tree and file previews, supported package dependencies, recent commits, contributors, releases, and project statistics in one view.
+**CodeAtlas** helps developers evaluate public GitHub repositories before they clone, adopt, or contribute to them. Paste a repository URL to get its README, language breakdown, source tree and file previews, supported package dependencies, recent commits, contributors, releases, and project statistics in one view.
 
-### What makes RepoPilot different?
+### What makes CodeAtlas different?
 
 - 🌳 **Repository Overview** — See stars, forks, issues, license, size, default branch, topics, language usage, and top-level structure.
 - 📄 **File Browser & README** — Search a repository’s public file tree and preview individual text files on demand.
 - 📦 **Dependency Discovery** — Read dependencies from `package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, and `go.mod`.
 - 📈 **Maintenance Signals** — Review recent commits, top contributors, releases, and last-push date.
-- 🔒 **Read-Only** — RepoPilot does not clone, modify, or store the repository contents.
+- 🔒 **Read-Only** — CodeAtlas does not clone, modify, or store the repository contents.
 - 👥 **Optional Community** — Accounts, project listings, developer profiles, and community posts are also available.
 
 ---
@@ -174,8 +174,8 @@ Repository analysis uses GitHub's public REST API. AI-generated code explanation
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Geld-zuerst/Repopilot.git
-cd Repopilot
+git clone https://github.com/Geld-zuerst/CodeAtlas.git
+cd CodeAtlas
 ```
 
 ### 2. Backend Setup (Django API)
@@ -234,7 +234,7 @@ Repository analysis works directly with GitHub's public API and does not require
 ## 📁 Project Structure
 
 ```
-Repopilot/
+CodeAtlas/
 │
 ├── frontend/                        # Next.js 16 + React 19 Frontend
 │   ├── app/                         # App Router
@@ -306,7 +306,7 @@ Repopilot/
 
 ## 🎨 Design & UI
 
-RepoPilot features a **cyberpunk-inspired dark theme** with a carefully crafted design system:
+CodeAtlas features a **cyberpunk-inspired dark theme** with a carefully crafted design system:
 
 - **Color Palette:** Deep space black (`#07080F`), electric violet (`#8B5CF6`), neon cyan (`#22D3EE`)
 - **Typography:** Inter (body), JetBrains Mono (code)
@@ -333,7 +333,7 @@ Repository analysis is currently read-only and uses the public GitHub API:
 ## 📝 How It Works
 
 1. **Paste a GitHub URL** — Enter a link to a public repository.
-2. **Load its overview** — RepoPilot reads repository metadata, languages, README, and the default-branch tree.
+2. **Load its overview** — CodeAtlas reads repository metadata, languages, README, and the default-branch tree.
 3. **Inspect the project** — Review dependency manifests, recent commits, top contributors, and releases.
 4. **Browse source** — Search file paths and open individual text files from GitHub on demand.
 

@@ -184,7 +184,7 @@ export default function HeroSection() {
           >
             <Link
               href="#how-it-works"
-              id="explore-repopilot-btn"
+              id="explore-codeatlas-btn"
               className="btn btn-primary btn-lg"
               style={{ boxShadow: '0 12px 28px rgba(6,182,212,0.18)' }}
             >

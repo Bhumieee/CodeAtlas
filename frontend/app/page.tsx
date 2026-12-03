@@ -53,7 +53,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="rp-footer">
-        <span>RepoPilot · Open-source developer community</span>
+        <span>CodeAtlas · Open-source developer community</span>
         <div><Link href="/projects">Projects</Link><Link href="/community">Community</Link><Link href="/users">Developers</Link></div>
       </footer>
     </>

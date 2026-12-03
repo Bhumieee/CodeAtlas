@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ============================================
-   REPOPILOT — GLOBAL DESIGN SYSTEM
+   CODEATLAS — GLOBAL DESIGN SYSTEM
    ============================================ */
 
 :root {
@@ -499,7 +499,7 @@ p {
   }
 }
 
-/* RepoPilot application screens */
+/* CodeAtlas application screens */
 .rp-header {
   position: sticky;
   top: 0;
@@ -905,7 +905,7 @@ p {
   .rp-hero-hint { margin: -23px 0 28px; }
 }
 
-/* RepoPilot 2026 refresh */
+/* CodeAtlas 2026 refresh */
 .rp-theme-toggle {
   width: 38px;
   height: 38px;

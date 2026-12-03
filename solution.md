@@ -1,8 +1,8 @@
-# RepoPilot — Solution Specification
+# CodeAtlas — Solution Specification
 
 ## 1. Executive summary
 
-RepoPilot is a local-first AI codebase investigation tool for developers who need to understand unfamiliar repositories. It combines safe repository scanning, lightweight code indexing, evidence-based retrieval, local language-model explanations, and citation validation.
+CodeAtlas is a local-first AI codebase investigation tool for developers who need to understand unfamiliar repositories. It combines safe repository scanning, lightweight code indexing, evidence-based retrieval, local language-model explanations, and citation validation.
 
 Its core promise is: **understand a codebase faster, with answers you can inspect.**
 
@@ -16,7 +16,7 @@ General-purpose AI assistants may provide plausible but unsupported answers, and
 
 ## 3. Proposed solution
 
-RepoPilot indexes eligible source files locally, retrieves the most relevant excerpts for a developer's question, and asks a compatible local open-weight model to explain those excerpts. It validates every displayed citation against the indexed source and exposes the evidence beside the answer.
+CodeAtlas indexes eligible source files locally, retrieves the most relevant excerpts for a developer's question, and asks a compatible local open-weight model to explain those excerpts. It validates every displayed citation against the indexed source and exposes the evidence beside the answer.
 
 ### Value proposition
 
@@ -160,7 +160,7 @@ The confidence value is advisory model output, not a calibrated probability. Cit
 - Team workflows and integrations.
 - Larger-repository indexing improvements.
 
-Do not build billing before testing whether users will pay for the workflow. The strongest initial validation is a small number of developers using RepoPilot on real, authorized repositories and reporting whether it saves time.
+Do not build billing before testing whether users will pay for the workflow. The strongest initial validation is a small number of developers using CodeAtlas on real, authorized repositories and reporting whether it saves time.
 
 ## 10. MVP scope and exclusions
 

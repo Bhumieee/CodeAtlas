@@ -1,8 +1,8 @@
-# RepoPilot — User Flow
+# CodeAtlas — User Flow
 
 ## 1. Product goal
 
-RepoPilot helps developers understand unfamiliar codebases with a local-first AI assistant. It indexes repository files, retrieves relevant code, explains how the code works, and provides verifiable file-and-line citations.
+CodeAtlas helps developers understand unfamiliar codebases with a local-first AI assistant. It indexes repository files, retrieves relevant code, explains how the code works, and provides verifiable file-and-line citations.
 
 **Primary user journey:** Select repository → scan and index → ask a question → inspect evidence → export or continue investigating.
 
@@ -17,7 +17,7 @@ RepoPilot helps developers understand unfamiliar codebases with a local-first AI
 
 ```mermaid
 flowchart TD
-    A[Open RepoPilot] --> B{Repository selected?}
+    A[Open CodeAtlas] --> B{Repository selected?}
     B -- No --> C[Choose local folder]
     C --> D[Validate path and permissions]
     D -->|Invalid| E[Show actionable error]
@@ -48,7 +48,7 @@ flowchart TD
 
 ## 4. First-run flow
 
-1. User opens RepoPilot.
+1. User opens CodeAtlas.
 2. App explains that repository scanning is read-only and describes which file types are indexed.
 3. User enters or selects a local repository directory.
 4. App validates that the directory exists and can be read.
@@ -60,7 +60,7 @@ flowchart TD
 ## 5. Question-and-answer flow
 
 1. User enters a repository-specific question, e.g. “Where is authentication checked?”
-2. RepoPilot searches indexed source and ranks candidate excerpts.
+2. CodeAtlas searches indexed source and ranks candidate excerpts.
 3. The retrieval layer selects a bounded set of excerpts with relative paths and line numbers.
 4. The local model receives the question and retrieved evidence, not the whole repository.
 5. The model returns an explanation and references to evidence.
@@ -75,7 +75,7 @@ flowchart TD
 ## 6. Core screens
 
 ### A. Welcome / repository selection
-- RepoPilot branding and one-sentence value proposition.
+- CodeAtlas branding and one-sentence value proposition.
 - Local repository path input and browse action where supported.
 - Privacy note: local-first operation; model requests go to the configured local endpoint.
 - Clear scan and model status.
@@ -84,7 +84,7 @@ flowchart TD
 - Repository path and scan status.
 - File count, language breakdown, skipped files.
 - Navigable file tree.
-- Actions for Search, Ask RepoPilot, and Export.
+- Actions for Search, Ask CodeAtlas, and Export.
 
 ### C. Code search
 - Search query input.
@@ -128,5 +128,5 @@ flowchart TD
 - A question about a known function returns an answer grounded in retrieved excerpts.
 - Every displayed citation passes validation.
 - Search remains usable when the model is unavailable.
-- No repository code is executed by RepoPilot.
+- No repository code is executed by CodeAtlas.
 - User can export a Markdown report.

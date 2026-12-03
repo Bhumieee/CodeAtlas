@@ -36,7 +36,7 @@ function PublicProfileContent() {
   }
 
   return (
-    <PageShell title={profile ? `@${profile.username}` : 'Developer profile'} description="A developer in the RepoPilot community.">
+    <PageShell title={profile ? `@${profile.username}` : 'Developer profile'} description="A developer in the CodeAtlas community.">
       {error && <p className="rp-error rp-notice" role="alert">{error}</p>}
       {!profile ? <p className="rp-muted">Loading profile…</p> : (
         <div className="rp-profile-layout">
@@ -54,7 +54,7 @@ function PublicProfileContent() {
                   <span className="rp-profile-sync"><span /> Synced</span>
                 </div>
                 <p className="rp-profile-handle">@{profile.username}</p>
-                <p className="rp-profile-role">RepoPilot developer</p>
+                <p className="rp-profile-role">CodeAtlas developer</p>
               </div>
             </div>
 
