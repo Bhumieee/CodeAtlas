@@ -20,16 +20,14 @@
 
 ## 📖 About
 
-**CodeAtlas** helps developers evaluate public GitHub repositories before they clone, adopt, or contribute to them. Paste a repository URL to get its README, language breakdown, source tree and file previews, supported package dependencies, recent commits, contributors, releases, and project statistics in one view.
+**CodeAtlas** helps developers get oriented in a public GitHub repository before they clone, adopt, or contribute to it. Paste a repository URL to see its README, language breakdown, top-level files, and project details in one view.
 
 ### What makes CodeAtlas different?
 
-- 🌳 **Repository Overview** — See stars, forks, issues, license, size, default branch, topics, language usage, and top-level structure.
-- 📄 **File Browser & README** — Search a repository’s public file tree and preview individual text files on demand.
-- 📦 **Dependency Discovery** — Read dependencies from `package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, and `go.mod`.
-- 📈 **Maintenance Signals** — Review recent commits, top contributors, releases, and last-push date.
+- 🌳 **Repository Overview** — See stars, forks, issues, license, default branch, language usage, and top-level files.
+- 📄 **README Preview** — Get a quick look at repository documentation before opening GitHub.
 - 🔒 **Read-Only** — CodeAtlas does not clone, modify, or store the repository contents.
-- 👥 **Optional Community** — Accounts, project listings, developer profiles, and community posts are also available.
+- 🌱 **Lightweight Frontend** — A responsive, dependency-free HTML, CSS, and JavaScript interface.
 
 ---
 
@@ -38,29 +36,19 @@
 | Feature | Description |
 |---|---|
 | 🌳 **Repository analysis** | Paste a public GitHub URL to inspect repository metadata, source tree, languages, and documentation |
-| 📦 **Dependencies** | Extract declared dependencies from common JavaScript, Python, Rust, and Go manifests |
-| 📈 **Project activity** | Explore recent commits, contributors, releases, stars, forks, and open issues |
-| 🧾 **Source previews** | Search repository paths and preview text files directly from GitHub |
-| 👥 **Optional community** | JWT accounts, project listings, developer profiles, posts, likes, and comments |
-| 🎨 **Cyberpunk UI Design** | Premium dark theme with glassmorphism, neon accents, and Framer Motion animations |
+| 🌱 **Lightweight frontend** | Dependency-free HTML, CSS, and JavaScript; repository lookup uses GitHub's public API |
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-| Technology | Version | Purpose |
-|---|---|---|
-| [Next.js](https://nextjs.org/) | 16.4 | React framework (App Router, Turbopack) |
-| [React](https://react.dev/) | 19.3 | UI library |
-| [TypeScript](https://www.typescriptlang.org/) | 5.x | Type safety |
-| [Tailwind CSS](https://tailwindcss.com/) | 4.x | Utility-first styling |
-| [Three.js](https://threejs.org/) | 0.186 | 3D graphics & WebGL |
-| [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber) | 9.8 | React renderer for Three.js |
-| [@react-three/drei](https://github.com/pmndrs/drei) | 10.7 | Three.js helpers & abstractions |
-| [Framer Motion](https://www.framer.com/motion/) | 14.3 | Animations & transitions |
-| [Lucide React](https://lucide.dev/) | 1.58 | Icon library |
-| [Axios](https://axios-http.com/) | 1.20 | HTTP client |
+| Technology | Purpose |
+|---|---|
+| HTML | Semantic, crawlable page structure |
+| CSS | Responsive styling and layout |
+| Browser JavaScript | URL validation and GitHub public API requests |
+| Node.js built-in HTTP server | Local static-file development server |
 
 ### Backend
 | Technology | Version | Purpose |
@@ -85,12 +73,12 @@ Repository analysis uses GitHub's public REST API. AI-generated code explanation
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                   Frontend (Next.js 16 + React 19)              │
+│                Frontend (HTML + CSS + JavaScript)                │
 │                                                                 │
 │  ┌───────────┐  ┌──────────────┐  ┌───────────┐  ┌──────────┐  │
-│  │  Landing   │  │ Repository   │  │ File Tree │  │ Optional │  │
-│  │  Page +    │  │  Dashboard   │  │ + Preview │  │ Community│  │
-│  │ Repo URL   │  │  Overview    │  │ README    │  │  Posts   │  │
+│  │ Landing   │  │ Repository   │  │ Languages │  │ README   │  │
+│  │ Page +    │  │  Overview    │  │ & Files   │  │ Preview  │  │
+│  │ Repo URL  │  │              │  │           │  │          │  │
 │  └───────────┘  └──────────────┘  └───────────┘  └──────────┘  │
 │                           │                                     │
 └───────────────────────────┼─────────────────────────────────────┘
@@ -192,32 +180,21 @@ python manage.py runserver 8000
 
 The optional Django API is available at `http://localhost:8000`.
 
-### 3. Frontend Setup (Next.js)
+### 3. Frontend Setup (HTML, CSS, and JavaScript)
 
 ```powershell
-# Navigate to frontend (from project root)
+# From the project root
 cd frontend
-npm install
 npm run dev
 ```
 
-Frontend will be running at `http://localhost:3000`.
+Frontend will be running at `http://localhost:3000`. Node.js 20 or newer is recommended. The frontend has no package dependencies.
 
 Repository analysis works directly with GitHub's public API and does not require the optional Django server. GitHub's unauthenticated API rate limit applies.
 
 ---
 
 ## 🔑 Environment Variables
-
-### Frontend — `frontend/.env.local`
-
-| Variable | Required | Description |
-|---|:---:|---|
-| `NEXT_PUBLIC_API_URL` | ⬜ | URL of the Django backend; defaults to `http://localhost:8000` |
-| `GITHUB_ID` | ⬜ | Not required for public repository analysis |
-| `GITHUB_SECRET` | ⬜ | Not required for public repository analysis |
-| `NEXTAUTH_SECRET` | ⬜ | Not used by the current authentication flow |
-| `NEXTAUTH_URL` | ⬜ | Not used by the current authentication flow |
 
 ### Backend — `backend/.env`
 
@@ -236,37 +213,13 @@ Repository analysis works directly with GitHub's public API and does not require
 ```
 CodeAtlas/
 │
-├── frontend/                        # Next.js 16 + React 19 Frontend
-│   ├── app/                         # App Router
-│   │   ├── layout.tsx               # Root layout, SEO metadata, session provider
-│   │   ├── page.tsx                 # Repository-analyzer landing page
-│   │   ├── analyze/                 # GitHub repository overview, file browser, dependencies
-│   │   ├── login/ and register/     # JWT account flows
-│   │   ├── projects/                # Project directory and project detail/CRUD
-│   │   ├── community/               # Posts, likes, comments, and feed
-│   │   ├── users/                   # Developer directory and public profiles
-│   │   ├── profile/                 # Edit your developer profile
-│   │   └── globals.css              # Design system and responsive app styles
-│   ├── components/
-│   │   ├── hero/
-│   │   │   ├── HeroSection.tsx      # Hero CTA with staggered animations & 3D scene
-│   │   │   └── RepoScene.tsx        # Three.js 3D canvas — glass cube, orbiting nodes, particles
-│   │   ├── repository/
-│   │   │   └── RepositoryAnalyzer.tsx # GitHub repo dashboard and detail tabs
-│   │   ├── layout/
-│   │   │   ├── AppHeader.tsx        # Workspace navigation and session controls
-│   │   │   ├── Navbar.tsx           # Landing page navigation
-│   │   │   └── PageShell.tsx        # Shared workspace page layout
-│   │   └── sections/
-│   │       ├── CodeExplorer.tsx     # Repository analyzer feature overview
-│   │       └── Features.tsx         # 4 interactive feature cards with custom SVG visuals
-│   ├── lib/
-│   │   ├── api.ts                   # Typed API requests and JWT refresh handling
-│   │   └── github.ts                # Public GitHub API, source tree, manifests, and file reads
-│   ├── public/                      # Static assets
-│   ├── package.json                 # Dependencies
-│   ├── tsconfig.json                # TypeScript config
-│   └── next.config.ts               # Next.js & Turbopack config
+├── frontend/                        # Dependency-free static frontend
+│   ├── index.html                   # Semantic landing page and repository analyzer
+│   ├── styles.css                   # Responsive visual design
+│   ├── app.js                       # URL validation and GitHub API integration
+│   ├── server.js                    # Node.js static-file development server
+│   ├── robots.txt                   # Crawler access rules
+│   └── package.json                 # Local run and syntax-check scripts
 │
 ├── backend/                         # Django REST Framework Backend
 │   ├── accounts/                    # Auth, User model, Profiles, Follow system
@@ -306,14 +259,12 @@ CodeAtlas/
 
 ## 🎨 Design & UI
 
-CodeAtlas features a **cyberpunk-inspired dark theme** with a carefully crafted design system:
+CodeAtlas uses a lightweight, responsive design focused on quick repository discovery:
 
-- **Color Palette:** Deep space black (`#07080F`), electric violet (`#8B5CF6`), neon cyan (`#22D3EE`)
-- **Typography:** Inter (body), JetBrains Mono (code)
-- **3D Graphics:** Interactive Three.js scene with frosted glass cube, `MeshTransmissionMaterial` with chromatic aberration, orbiting file nodes, connection lines, and 80-point particle fields
-- **Glassmorphism:** Frosted glass effects throughout the UI — navbar, cards, panels
-- **Animations:** Staggered Framer Motion entrances, scroll-triggered reveals, hover effects
-- **Repository analyzer:** GitHub URL input, repository overview, file tree and previews, README, languages, dependencies, contributors, releases, and commits
+- **Semantic HTML:** Search-friendly headings, navigation, descriptive metadata, and structured application data
+- **Responsive CSS:** Simple layouts that adapt to mobile and desktop screens
+- **No UI framework:** No React, component library, animation dependency, or build step
+- **Repository analyzer:** GitHub URL input, repository overview, top-level files, language breakdown, and README preview
 
 ---
 
@@ -325,7 +276,7 @@ Repository analysis is currently read-only and uses the public GitHub API:
 |---|---|
 | **Read-Only** | Does not clone, modify, or execute repository code |
 | **Public Repositories** | Private repositories are not supported |
-| **On-Demand Previews** | Text file contents are fetched from GitHub only when a user opens a file; preview files are limited to 250 KB |
+| **On-Demand Data** | Public repository details are requested directly from GitHub when a user submits a URL |
 | **No Repository Storage** | Repository data is held in page state and is not saved to the app database |
 
 ---
