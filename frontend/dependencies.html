@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8f6">
+    <meta name="description" content="Inspect dependencies declared in common public GitHub repository manifests and review package counts by ecosystem.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dependency Insights | CodeAtlas">
+    <meta property="og:description" content="See declared packages and dependency manifests found in a public GitHub repository.">
+    <meta name="twitter:card" content="summary">
+    <title>Dependency Insights | CodeAtlas</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/repository.js" defer></script>
+  </head>
+  <body data-report-page="dependencies">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="CodeAtlas home"><span class="brand-mark" aria-hidden="true">C</span><span>CodeAtlas</span></a>
+      <nav class="site-nav report-nav" aria-label="Repository report navigation">
+        <a href="/overview.html" data-report-link="overview">Overview</a>
+        <a href="/codebase.html" data-report-link="codebase">Codebase</a>
+        <a href="/dependencies.html" data-report-link="dependencies">Dependencies</a>
+        <a href="/activity.html" data-report-link="activity">Activity</a>
+        <a class="nav-cta" href="/#analyzer">New analysis <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="report-main">
+      <a class="back-link" href="/overview.html" data-report-link="overview">← Back to overview</a>
+      <section class="report-intro" aria-labelledby="page-title">
+        <p class="eyebrow">Dependency insights</p>
+        <h1 id="page-title">See what the project depends on.</h1>
+        <p class="report-description" id="repo-label">Looking for supported dependency manifests…</p>
+      </section>
+      <p class="report-status" id="report-status" role="status" aria-live="polite"></p>
+      <p class="report-warning" id="report-warning" role="status" hidden></p>
+
+      <section aria-label="Dependency summary">
+        <dl class="report-stats" id="dependency-stats"></dl>
+      </section>
+      <div class="report-grid">
+        <section class="report-panel report-panel-wide" aria-labelledby="dependency-insights-title">
+          <div class="panel-heading"><h2 id="dependency-insights-title">What we found</h2></div>
+          <ul class="insight-list" id="dependency-insights"></ul>
+        </section>
+        <section class="report-panel report-panel-wide" aria-labelledby="manifest-title">
+          <div class="panel-heading"><h2 id="manifest-title">Dependency manifests</h2></div>
+          <div class="manifest-list" id="manifest-list"></div>
+        </section>
+        <section class="report-panel report-panel-wide" aria-labelledby="dependency-list-title">
+          <div class="panel-heading">
+            <div><h2 id="dependency-list-title">Declared packages</h2><p class="panel-note" id="dependency-count"></p></div>
+            <label class="sr-only" for="dependency-search">Filter dependencies</label>
+            <input class="report-search" id="dependency-search" type="search" placeholder="Filter packages">
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th scope="col">Package</th><th scope="col">Version</th><th scope="col">Ecosystem</th><th scope="col">Manifest</th><th scope="col">Type</th></tr></thead>
+              <tbody id="dependency-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <p class="source-note">Only declared dependencies in supported manifests are shown. This is not a vulnerability scan or a complete software bill of materials.</p>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="/" aria-label="CodeAtlas home"><span class="brand-mark" aria-hidden="true">C</span><span>CodeAtlas</span></a>
+      <p>Understand more. Explore with confidence.</p>
+      <span>GitHub supplies repository data. CodeAtlas interface and insights are in English; repository text is shown as published.</span>
+    </footer>
+  </body>
+</html>

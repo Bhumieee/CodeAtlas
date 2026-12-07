@@ -79,7 +79,7 @@
             </div>
           </div>
           <div class="preview-files">
-            <div class="preview-section-title"><span>Project files</span><span>browseable</span></div>
+            <div class="preview-section-title"><span>Project files</span><span>at a glance</span></div>
             <p><span aria-hidden="true">▾</span> <b>src</b> <small>folder</small></p>
             <p><span aria-hidden="true">⌘</span> index.js <small>JavaScript</small></p>
             <p><span aria-hidden="true">▤</span> README.md <small>documentation</small></p>
@@ -94,7 +94,7 @@
           <h2 id="analyzer-title">One link. The whole picture.</h2>
           <p>Paste a public GitHub repository URL to get a useful overview in seconds.</p>
         </div>
-        <form class="repository-form" id="repository-form" action="/" method="get">
+        <form class="repository-form" id="repository-form" action="/overview.html" method="get">
           <label class="sr-only" for="repository-url">GitHub repository URL</label>
           <span class="input-icon" aria-hidden="true">↗</span>
           <input id="repository-url" name="repo" type="text" inputmode="url" autocomplete="url" placeholder="https://github.com/owner/repository" required>
@@ -102,33 +102,6 @@
         </form>
         <p class="form-note">Only public GitHub repositories are supported. Your repository is never changed.</p>
         <p class="status-message" id="analysis-status" role="status" aria-live="polite"></p>
-
-        <section class="analysis-results" id="analysis-results" aria-labelledby="result-title" hidden>
-          <div class="result-header">
-            <div>
-              <p class="eyebrow">Repository overview</p>
-              <h2 id="result-title"></h2>
-              <p class="result-description" id="result-description"></p>
-            </div>
-            <a class="button button-secondary" id="github-link" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-          <dl class="result-stats" id="result-stats"></dl>
-          <div class="result-grid">
-            <section class="result-panel" aria-labelledby="languages-title">
-              <div class="panel-heading"><h3 id="languages-title">Languages</h3></div>
-              <div class="result-languages" id="result-languages"></div>
-            </section>
-            <section class="result-panel" aria-labelledby="files-title">
-              <div class="panel-heading"><h3 id="files-title">Top-level files</h3></div>
-              <ul class="file-list" id="result-files"></ul>
-            </section>
-            <section class="result-panel readme-panel" aria-labelledby="readme-title">
-              <div class="panel-heading"><h3 id="readme-title">README preview</h3></div>
-              <pre id="result-readme"></pre>
-            </section>
-          </div>
-          <p class="result-warning" id="result-warning" role="status" hidden></p>
-        </section>
       </section>
 
       <section class="features-section" id="features" aria-labelledby="features-title">
@@ -141,7 +114,7 @@
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">⌘</span>
             <h3>See how it’s built</h3>
-            <p>Review the main languages and browse the project’s file structure.</p>
+            <p>Review the main languages and see the project’s top-level files.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">▤</span>
@@ -151,7 +124,7 @@
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">↗</span>
             <h3>Check project health</h3>
-            <p>See stars, forks, open issues, license, and recent activity at a glance.</p>
+            <p>See stars, forks, open issues, and license details at a glance.</p>
           </article>
         </div>
       </section>

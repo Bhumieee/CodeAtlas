@@ -4,7 +4,7 @@
     <strong>Understand a GitHub Repository Before You Dive In.</strong>
   </p>
   <p align="center">
-    Paste a public GitHub URL to explore repository structure, languages, documentation, dependencies, contributors, releases, and recent activity.
+    Paste a public GitHub URL to explore repository languages, top-level files, README, and project details.
   </p>
   <p align="center">
     <a href="#-features">Features</a> •
@@ -20,7 +20,7 @@
 
 ## 📖 About
 
-**CodeAtlas** helps developers get oriented in a public GitHub repository before they clone, adopt, or contribute to it. Paste a repository URL to see its README, language breakdown, top-level files, and project details in one view.
+**CodeAtlas** helps developers get oriented in a public GitHub repository before they clone, adopt, or contribute to it. Paste a repository URL to explore its overview, codebase, dependencies, and activity across focused report pages.
 
 ### What makes CodeAtlas different?
 
@@ -35,7 +35,7 @@
 
 | Feature | Description |
 |---|---|
-| 🌳 **Repository analysis** | Paste a public GitHub URL to inspect repository metadata, source tree, languages, and documentation |
+| 🌳 **Repository analysis** | Paste a public GitHub URL to explore metadata, source files, language data, dependencies, and activity across separate report pages |
 | 🌱 **Lightweight frontend** | Dependency-free HTML, CSS, and JavaScript; repository lookup uses GitHub's public API |
 
 ---
@@ -214,12 +214,16 @@ Repository analysis works directly with GitHub's public API and does not require
 CodeAtlas/
 │
 ├── frontend/                        # Dependency-free static frontend
-│   ├── index.html                   # Semantic landing page and repository analyzer
+│   ├── index.html                   # Landing page and repository URL form
+│   ├── overview.html                # Repository details and quick insights
+│   ├── codebase.html                # Language breakdown, file tree, and previews
+│   ├── dependencies.html            # Supported manifest and package analysis
+│   ├── activity.html                # Commits, contributors, releases, and activity
 │   ├── styles.css                   # Responsive visual design
-│   ├── app.js                       # URL validation and GitHub API integration
+│   ├── app.js                       # Repository URL validation
+│   ├── repository.js                # GitHub API requests and report rendering
 │   ├── server.js                    # Node.js static-file development server
-│   ├── robots.txt                   # Crawler access rules
-│   └── package.json                 # Local run and syntax-check scripts
+│   └── robots.txt                   # Crawler access rules
 │
 ├── backend/                         # Django REST Framework Backend
 │   ├── accounts/                    # Auth, User model, Profiles, Follow system
@@ -264,7 +268,7 @@ CodeAtlas uses a lightweight, responsive design focused on quick repository disc
 - **Semantic HTML:** Search-friendly headings, navigation, descriptive metadata, and structured application data
 - **Responsive CSS:** Simple layouts that adapt to mobile and desktop screens
 - **No UI framework:** No React, component library, animation dependency, or build step
-- **Repository analyzer:** GitHub URL input, repository overview, top-level files, language breakdown, and README preview
+- **Repository analyzer:** Separate overview, codebase, dependency, and activity pages with English-language context
 
 ---
 
@@ -284,8 +288,8 @@ Repository analysis is currently read-only and uses the public GitHub API:
 ## 📝 How It Works
 
 1. **Paste a GitHub URL** — Enter a link to a public repository.
-2. **Load its overview** — CodeAtlas reads repository metadata, languages, README, and the default-branch tree.
-3. **Inspect the project** — Review dependency manifests, recent commits, top contributors, and releases.
+2. **Load its overview** — CodeAtlas reads repository metadata, language totals, README, and the default-branch tree.
+3. **Inspect the project** — Open the codebase, dependencies, and activity pages for deeper details.
 4. **Browse source** — Search file paths and open individual text files from GitHub on demand.
 
 ---
