@@ -1,9 +1,0 @@
-# Local files
-.DS_Store
-/node_modules/
-/.next/
-/out/
-/build/
-/coverage/
-npm-debug.log*
-.env

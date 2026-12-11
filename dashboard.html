@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recent Scans — CodeAtlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html" aria-label="CodeAtlas home">
+        <img src="assets/logo.svg" alt="CodeAtlas" />
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Analyze</a>
+        <a class="nav-link active" href="dashboard.html">Recent Scans</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="token-btn" class="btn btn-secondary btn-sm">GitHub Token</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container stack">
+      <div class="split-between">
+        <div>
+          <h1>Recent Scans</h1>
+          <p class="text-secondary">Cached repository health reports stored locally in your browser.</p>
+        </div>
+        <button type="button" id="clear-history-btn" class="btn btn-secondary btn-sm hidden">Clear History</button>
+      </div>
+
+      <section class="card">
+        <form id="dashboard-search-form" class="repo-form" novalidate>
+          <div class="input-row">
+            <label for="dashboard-search-input" class="sr-only">Repository owner/repo</label>
+            <input
+              id="dashboard-search-input"
+              type="text"
+              class="input mono"
+              placeholder="Scan a new repo: owner/repo"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary">Analyze Repo</button>
+          </div>
+          <div id="dashboard-search-error" class="inline-error hidden" role="alert"></div>
+        </form>
+      </section>
+
+      <section id="dashboard-list" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CodeAtlas &mdash; Local browser cache only; no server database is used.</span>
+      <a href="index.html">Back to analyzer</a>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

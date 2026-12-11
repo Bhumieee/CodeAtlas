@@ -1,149 +1,58 @@
 # CodeAtlas
 
-A free, open-source web app that analyzes any public GitHub repository and gives you a clear health report. Paste a repo URL and instantly see whether a project is actively maintained, slowing down, or likely abandoned.
+CodeAtlas is a free, browser-based tool for getting a quick picture of a public GitHub repository's health before you adopt it, contribute to it, or build on top of it. Enter a repository as `owner/repo` or paste its GitHub URL to generate a report with an overall score, a maintenance verdict, and details behind six weighted health signals.
 
-Built with plain HTML, CSS, and JavaScript. No backend, no paid services, no build step required.
+The app is built with plain HTML, CSS, and JavaScript. It runs entirely in the browser, fetches repository data from the GitHub REST API, and does not require an application server, database, build step, or third-party analytics service.
 
-## Features
+## What you can do
 
-- **Repository snapshot** — languages, stars, forks, watchers, license, fork status, created date, last push, default branch, and repo size
-- **Activity and momentum** — 12-month commit trend, months since last commit and release, release cadence, and a growing/stable/declining label
-- **Contributors and bus factor** — contributor count, commit concentration, a warning when one person dominates, and whether the original author is still active
-- **Documentation quality** — README presence and freshness, CONTRIBUTING, LICENSE, architecture docs, environment examples, and a time-to-first-run estimate
-- **Code and dependency health** — outdated dependencies, CVE signals, test and CI indicators, lint config presence, and large-file warnings
-- **Security red flags** — committed secrets, vulnerable dependencies, missing security policy, and branch protection status
-- **Issues and pull requests** — open vs closed counts, stale issues, average close time, PR backlog, review wait times, and recurring bug labels
+- **Analyze a repository:** Start from the landing page, enter a public GitHub repository, or use one of the sample repositories.
+- **Explore a detailed report:** Review the repository snapshot and switch between tabs for activity, contributors, documentation, code and dependencies, security, and issues or pull requests.
+- **See how the score is formed:** Each category has its own score and weight; the overall score is the weighted combination of the six category scores. The report also includes a maintenance verdict and supporting signals.
+- **Return to previous scans:** CodeAtlas saves up to 20 recent reports in your browser's `localStorage`. The Recent Scans page lets you reopen saved reports, start another scan, or clear the local history.
+- **Optionally raise GitHub API limits:** You can save a GitHub personal access token in your browser. The app uses it only for requests to GitHub's API.
 
-## Tech Stack
+## Health signals
 
-| Layer | Choice |
-|---|---|
-| Markup | HTML5 |
-| Styling | CSS3 with custom properties |
-| Logic | Vanilla JavaScript (ES modules) |
-| Data | GitHub REST API |
-| Charts | Chart.js via CDN or hand-drawn SVG |
-| Storage | Browser localStorage |
-| Hosting | GitHub Pages or Cloudflare Pages |
+| Category | Weight | What it examines |
+| --- | ---: | --- |
+| **Activity & Momentum** | 25% | Recent commit activity, changes in commit volume over time, and release cadence. |
+| **Contributors & Bus Factor** | 20% | Contributor distribution and signs that activity is concentrated among a small number of contributors. |
+| **Documentation Quality** | 15% | README content and the presence of useful project guidance such as setup instructions, a license, contributing information, architecture docs, and environment examples. |
+| **Code & Dependency Health** | 15% | Repository signals such as dependency manifests and lockfiles, tests, CI workflows, lint configuration, and unusually large root-level files. |
+| **Security Posture** | 15% | Signals such as potential secret files in the repository, a security policy, automated dependency update configuration, and code ownership metadata. |
+| **Issues & Pull Requests** | 10% | Open and closed work, stale issue or PR backlog, response and close-time patterns, and recurring issue labels. |
 
-## Project Structure
+These are heuristic indicators based on information available through GitHub's public API. A low or missing signal does not by itself prove a repository is unsafe or unmaintained; interpret results in the context of the project.
 
-```text
-repo-health-checker/
-├── index.html              ← landing page + repo URL input
-├── report.html             ← full report with tabs
-├── dashboard.html          ← recent scans (optional)
-├── css/
-│   ├── base.css            ← reset, variables, typography
-│   ├── layout.css          ← navbar, footer, grid, containers
-│   ├── components.css      ← cards, badges, tables, tabs
-│   └── responsive.css      ← mobile breakpoints
-├── js/
-│   ├── main.js             ← entry point, page detection
-│   ├── router.js           ← tab switching + hash routing
-│   ├── state.js            ← current repo, loading, error state
-│   ├── storage.js          ← localStorage history
-│   ├── utils.js            ← date formatting, number formatting
-│   │
-│   ├── api/
-│   │   ├── client.js       ← shared fetch wrapper + error handling
-│   │   ├── endpoints.js    ← all GitHub API URLs
-│   │   ├── repo.js
-│   │   ├── languages.js
-│   │   ├── commits.js
-│   │   ├── releases.js
-│   │   ├── contributors.js
-│   │   ├── contents.js
-│   │   ├── issues.js
-│   │   └── pulls.js
-│   │
-│   ├── analysis/
-│   │   ├── verdict.js
-│   │   ├── momentum.js
-│   │   ├── busFactor.js
-│   │   ├── docsQuality.js
-│   │   ├── dependencyHealth.js
-│   │   ├── security.js
-│   │   ├── issueHealth.js
-│   │   └── score.js
-│   │
-│   └── ui/
-│       ├── renderSnapshot.js
-│       ├── renderActivity.js
-│       ├── renderContributors.js
-│       ├── renderDocs.js
-│       ├── renderHealth.js
-│       ├── renderSecurity.js
-│       ├── renderIssues.js
-│       └── renderScore.js
-├── assets/
-│   ├── favicon.svg
-│   └── logo.svg
-└── README.md
-```
+## Pages
 
-## Getting Started
- 
-1. Clone the repository and enter the frontend directory:
+- **Analyze** (`index.html`) — Enter a repository and see the tool's coverage and sample inputs.
+- **Repository report** (`report.html`) — Browse the generated score and report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues & PRs.
+- **Recent Scans** (`dashboard.html`) — Reopen reports stored in this browser or clear the saved scan history.
+
+## Run locally
+
+CodeAtlas uses native JavaScript ES modules, so open it through a local HTTP server rather than directly as a `file://` URL. From the project directory, run:
 
 ```bash
-git clone https://github.com/your-username/repo-health-checker.git
-cd repo-health-checker/frontend
+python3 -m http.server 8080
 ```
 
-2. Create `frontend/.env` and add a Groq API key:
+Then visit [http://localhost:8080](http://localhost:8080).
 
-```env
-GROQ_API_KEY=your_groq_api_key
-```
+## Deploy
 
-Keep this file private. It is excluded from Git and the key is never sent to browser JavaScript.
+The site consists of static files and can be deployed to GitHub Pages, Cloudflare Pages, Netlify, Vercel, or another static host. No build command or server-side configuration is required.
 
-3. Start the local server:
+## Privacy and API limits
 
-```bash
-npm run dev
-```
+- Repository data is requested directly from `api.github.com`; CodeAtlas does not send it to an application backend.
+- Scan history and an optional GitHub token are stored in the current browser's `localStorage`. They are not shared between browsers or devices.
+- A saved token is sent to GitHub with API requests and is not sent to a CodeAtlas server. Only use a token you are comfortable storing in that browser, and clear it from the GitHub Token control when you no longer need it.
+- GitHub applies rate limits to API requests. Unauthenticated requests are generally limited to 60 per hour; authentication can raise the limit to 5,000 per hour, subject to GitHub's policies.
+- Reports are based on the data returned by GitHub at scan time. Cached reports may be older than the current repository state.
 
-4. Visit `http://localhost:3000`.
+## Advisory notice
 
-## Usage
-
-1. Enter a public repository in the format `owner/repo`, for example `facebook/react`.
-2. Click **Analyze**.
-3. View the report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues.
-4. Recent scans are saved in your browser's localStorage.
-
-## Free Tier Limits
-
-- Unauthenticated GitHub API requests are limited to **60 per hour** per IP address. Sign in with a GitHub token to raise this to 5,000 per hour.
-- Some security checks, such as secret scanning alerts and branch protection, require authenticated access with appropriate permissions.
-- Dependency and CVE checks rely on public package metadata and may not cover every ecosystem.
-
-## Deployment
-
-### GitHub Pages
-
-1. Push the project to a public GitHub repository.
-2. Go to **Settings → Pages**.
-3. Select the `main` branch and the root folder.
-4. Save and open the published URL.
-
-### Cloudflare Pages
-
-1. Connect your GitHub repository to Cloudflare Pages.
-2. Leave the build command empty.
-3. Set the output directory to `/` or the repository root.
-4. Deploy.
-
-## Contributing
-
-Contributions are welcome. Please read `CONTRIBUTING.md` before opening a pull request. Keep changes focused, test them in a browser, and update documentation when behavior changes.
-
-## License
-
-MIT License. Free to use, modify, and distribute.
-
-## Disclaimer
-
-Repo Health Checker is an independent project and is not affiliated with GitHub. All analysis is generated from publicly available API data and should be treated as guidance, not a definitive audit.
+CodeAtlas is intended for exploration and comparison, not as a definitive measure of project quality. Its security and dependency findings are advisory heuristics—not vulnerability scanning, static analysis, or a substitute for reviewing the source code or obtaining a professional security audit.
