@@ -1,324 +1,149 @@
-<p align="center">
-  <h1 align="center">🧭 CodeAtlas</h1>
-  <p align="center">
-    <strong>Understand a GitHub Repository Before You Dive In.</strong>
-  </p>
-  <p align="center">
-    Paste a public GitHub URL to explore repository languages, top-level files, README, and project details.
-  </p>
-  <p align="center">
-    <a href="#-features">Features</a> •
-    <a href="#-tech-stack">Tech Stack</a> •
-    <a href="#-architecture">Architecture</a> •
-    <a href="#-getting-started">Getting Started</a> •
-    <a href="#-environment-variables">Environment Variables</a> •
-    <a href="#-project-structure">Project Structure</a>
-  </p>
-</p>
+# CodeAtlas
 
----
+A free, open-source web app that analyzes any public GitHub repository and gives you a clear health report. Paste a repo URL and instantly see whether a project is actively maintained, slowing down, or likely abandoned.
 
-## 📖 About
+Built with plain HTML, CSS, and JavaScript. No backend, no paid services, no build step required.
 
-**CodeAtlas** helps developers get oriented in a public GitHub repository before they clone, adopt, or contribute to it. Paste a repository URL to explore its overview, codebase, dependencies, and activity across focused report pages.
+## Features
 
-### What makes CodeAtlas different?
+- **Repository snapshot** — languages, stars, forks, watchers, license, fork status, created date, last push, default branch, and repo size
+- **Activity and momentum** — 12-month commit trend, months since last commit and release, release cadence, and a growing/stable/declining label
+- **Contributors and bus factor** — contributor count, commit concentration, a warning when one person dominates, and whether the original author is still active
+- **Documentation quality** — README presence and freshness, CONTRIBUTING, LICENSE, architecture docs, environment examples, and a time-to-first-run estimate
+- **Code and dependency health** — outdated dependencies, CVE signals, test and CI indicators, lint config presence, and large-file warnings
+- **Security red flags** — committed secrets, vulnerable dependencies, missing security policy, and branch protection status
+- **Issues and pull requests** — open vs closed counts, stale issues, average close time, PR backlog, review wait times, and recurring bug labels
 
-- 🌳 **Repository Overview** — See stars, forks, issues, license, default branch, language usage, and top-level files, with plain-language context for getting oriented.
-- 🗺️ **Developer Orientation** — Use repository paths to spot likely setup files, test/spec locations, documentation, automation, and top-level structure.
-- 🪔 **Light and Dark Themes** — Pull the lamp cord in the page header to switch themes; your choice is remembered across report pages.
-- 📄 **README Preview** — Get a quick look at repository documentation before opening GitHub.
-- 🔒 **Read-Only** — CodeAtlas does not clone, modify, or store the repository contents.
-- 🌱 **Lightweight Frontend** — A responsive, dependency-free HTML, CSS, and JavaScript interface.
+## Tech Stack
 
----
-
-## ✨ Features
-
-| Feature | Description |
+| Layer | Choice |
 |---|---|
-| 🌳 **Repository analysis** | Paste a public GitHub URL to explore metadata, source files, language data, dependencies, and activity across separate report pages |
-| 🗺️ **Developer orientation** | Highlight likely setup files, test/spec paths, documentation, automation, and project structure from the returned file tree |
-| 🪔 **Theme toggle** | Switch between light and dark mode with the header lamp pull-cord; the choice persists in browser storage |
-| 🌱 **Lightweight frontend** | Dependency-free HTML, CSS, and JavaScript; repository lookup uses GitHub's public API |
+| Markup | HTML5 |
+| Styling | CSS3 with custom properties |
+| Logic | Vanilla JavaScript (ES modules) |
+| Data | GitHub REST API |
+| Charts | Chart.js via CDN or hand-drawn SVG |
+| Storage | Browser localStorage |
+| Hosting | GitHub Pages or Cloudflare Pages |
 
----
+## Project Structure
 
-## 🛠️ Tech Stack
-
-### Frontend
-| Technology | Purpose |
-|---|---|
-| HTML | Semantic, crawlable page structure |
-| CSS | Responsive styling and layout |
-| Browser JavaScript | URL validation and GitHub public API requests |
-| Node.js built-in HTTP server | Local static-file development server |
-
-### Backend
-| Technology | Version | Purpose |
-|---|---|---|
-| [Django](https://www.djangoproject.com/) | 4.2 | Web framework |
-| [Django REST Framework](https://www.django-rest-framework.org/) | 3.15 | REST API toolkit |
-| [SimpleJWT](https://django-rest-framework-simplejwt.readthedocs.io/) | 5.3 | JWT authentication |
-| [django-cors-headers](https://github.com/adamchainz/django-cors-headers) | 4.4 | CORS management |
-| [python-decouple](https://github.com/HBNetwork/python-decouple) | 3.8 | Environment configuration |
-| [Pillow](https://python-pillow.org/) | 10.4 | Image processing (avatars) |
-
-### Database
-| Technology | Purpose |
-|---|---|
-| **SQLite** | Lightweight relational database (via Django ORM) |
-
-Repository analysis uses GitHub's public REST API. AI-generated code explanations and private-repository access are not implemented.
-
----
-
-## 🏗️ Architecture
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                Frontend (HTML + CSS + JavaScript)                │
-│                                                                 │
-│  ┌───────────┐  ┌──────────────┐  ┌───────────┐  ┌──────────┐  │
-│  │ Landing   │  │ Repository   │  │ Languages │  │ README   │  │
-│  │ Page +    │  │  Overview    │  │ & Files   │  │ Preview  │  │
-│  │ Repo URL  │  │              │  │           │  │          │  │
-│  └───────────┘  └──────────────┘  └───────────┘  └──────────┘  │
-│                           │                                     │
-└───────────────────────────┼─────────────────────────────────────┘
-                            │ GitHub public REST API
-┌───────────────────────────┼─────────────────────────────────────┐
-│                  Backend (Django REST Framework)                 │
-│                            │                                    │
-│  ┌──────────────┐  ┌──────┴───────┐  ┌───────────────────┐     │
-│  │   accounts/  │  │  projects/   │  │    community/     │     │
-│  │  Auth & JWT  │  │  Repo CRUD   │  │  Posts, Comments  │     │
-│  │  Profiles    │  │  Metadata    │  │  Likes, Follow    │     │
-│  └──────┬───────┘  └──────┬───────┘  └────────┬──────────┘     │
-│         └─────────────────┼───────────────────┘                 │
-│                           │                                     │
-│                    ┌──────┴───────┐                              │
-│                    │  Django ORM  │                              │
-│                    └──────┬───────┘                              │
-└───────────────────────────┼─────────────────────────────────────┘
-                            │
-                     ┌──────┴───────┐
-                     │   SQLite DB  │
-                     └──────────────┘
-
-┌─────────────────────────────────────────────────────────────────┐
-│                Public repository information                     │
-│                                                                 │
-│  Metadata ── Languages ── Tree ── README ── Activity/Manifests  │
-│             File previews are requested only when opened         │
-└─────────────────────────────────────────────────────────────────┘
+```text
+repo-health-checker/
+├── index.html              ← landing page + repo URL input
+├── report.html             ← full report with tabs
+├── dashboard.html          ← recent scans (optional)
+├── css/
+│   ├── base.css            ← reset, variables, typography
+│   ├── layout.css          ← navbar, footer, grid, containers
+│   ├── components.css      ← cards, badges, tables, tabs
+│   └── responsive.css      ← mobile breakpoints
+├── js/
+│   ├── main.js             ← entry point, page detection
+│   ├── router.js           ← tab switching + hash routing
+│   ├── state.js            ← current repo, loading, error state
+│   ├── storage.js          ← localStorage history
+│   ├── utils.js            ← date formatting, number formatting
+│   │
+│   ├── api/
+│   │   ├── client.js       ← shared fetch wrapper + error handling
+│   │   ├── endpoints.js    ← all GitHub API URLs
+│   │   ├── repo.js
+│   │   ├── languages.js
+│   │   ├── commits.js
+│   │   ├── releases.js
+│   │   ├── contributors.js
+│   │   ├── contents.js
+│   │   ├── issues.js
+│   │   └── pulls.js
+│   │
+│   ├── analysis/
+│   │   ├── verdict.js
+│   │   ├── momentum.js
+│   │   ├── busFactor.js
+│   │   ├── docsQuality.js
+│   │   ├── dependencyHealth.js
+│   │   ├── security.js
+│   │   ├── issueHealth.js
+│   │   └── score.js
+│   │
+│   └── ui/
+│       ├── renderSnapshot.js
+│       ├── renderActivity.js
+│       ├── renderContributors.js
+│       ├── renderDocs.js
+│       ├── renderHealth.js
+│       ├── renderSecurity.js
+│       ├── renderIssues.js
+│       └── renderScore.js
+├── assets/
+│   ├── favicon.svg
+│   └── logo.svg
+└── README.md
 ```
 
-### API Endpoints
-
-#### Authentication (`/api/auth/`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/auth/register/` | Register new user (returns tokens) |
-| `POST` | `/api/auth/login/` | Login with email & password |
-| `POST` | `/api/auth/refresh/` | Refresh access token |
-| `GET/PUT/PATCH` | `/api/auth/profile/` | View/update user profile |
-| `GET` | `/api/auth/users/?search=` | Search users |
-| `GET` | `/api/auth/users/<username>/` | View user profile |
-| `POST` | `/api/auth/users/<username>/follow/` | Toggle follow/unfollow |
-
-#### Projects (`/api/projects/`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/projects/` | List projects (filter by `featured`, `language`, `tag`, `search`) |
-| `POST` | `/api/projects/create/` | Create new project (auth required) |
-| `GET` | `/api/projects/mine/` | List your projects |
-| `GET` | `/api/projects/<id>/` | Project details |
-| `PUT/PATCH` | `/api/projects/<id>/update/` | Update project (owner only) |
-| `DELETE` | `/api/projects/<id>/delete/` | Delete project (owner only) |
-
-#### Community (`/api/community/`)
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/community/feed/` | Get feed (`?following=true` for following-only) |
-| `GET/POST` | `/api/community/posts/` | List/create posts |
-| `GET/PUT/DELETE` | `/api/community/posts/<id>/` | Post CRUD |
-| `POST` | `/api/community/posts/<id>/like/` | Toggle like |
-| `GET/POST` | `/api/community/posts/<post_pk>/comments/` | List/create comments |
-| `DELETE` | `/api/community/posts/<post_pk>/comments/<id>/delete/` | Delete comment |
-
-#### Platform
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET` | `/api/stats/` | Platform-wide statistics |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** v20.9 or higher
-- **Python** 3.12 recommended for the pinned backend dependencies
-- **npm** or **yarn**
-- **Git**
-
-### 1. Clone the Repository
+## Getting Started
+ 
+1. Clone the repository and enter the frontend directory:
 
 ```bash
-git clone https://github.com/Geld-zuerst/CodeAtlas.git
-cd CodeAtlas
+git clone https://github.com/your-username/repo-health-checker.git
+cd repo-health-checker/frontend
 ```
 
-### 2. Backend Setup (Django API)
+2. Create `frontend/.env` and add a Groq API key:
 
-```powershell
-# From the repository root. Python 3.12 is recommended for the pinned dependencies.
-cd backend
-py -3.12 -m venv .venv312
-.\.venv312\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver 8000
+```env
+GROQ_API_KEY=your_groq_api_key
 ```
 
-The optional Django API is available at `http://localhost:8000`.
+Keep this file private. It is excluded from Git and the key is never sent to browser JavaScript.
 
-### 3. Frontend Setup (HTML, CSS, and JavaScript)
+3. Start the local server:
 
-```powershell
-# From the project root
-cd frontend
+```bash
 npm run dev
 ```
 
-Frontend will be running at `http://localhost:3000`. Node.js 20 or newer is recommended. The frontend has no package dependencies.
+4. Visit `http://localhost:3000`.
 
-Repository analysis works directly with GitHub's public API and does not require the optional Django server. GitHub's unauthenticated API rate limit applies.
+## Usage
 
----
+1. Enter a public repository in the format `owner/repo`, for example `facebook/react`.
+2. Click **Analyze**.
+3. View the report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues.
+4. Recent scans are saved in your browser's localStorage.
 
-## 🔑 Environment Variables
+## Free Tier Limits
 
-### Backend — `backend/.env`
+- Unauthenticated GitHub API requests are limited to **60 per hour** per IP address. Sign in with a GitHub token to raise this to 5,000 per hour.
+- Some security checks, such as secret scanning alerts and branch protection, require authenticated access with appropriate permissions.
+- Dependency and CVE checks rely on public package metadata and may not cover every ecosystem.
 
-| Variable | Required | Description |
-|---|:---:|---|
-| `SECRET_KEY` | ✅ | Django secret key for cryptographic signing |
-| `DEBUG` | ✅ | Set to `True` for development, `False` for production |
-| `ALLOWED_HOSTS` | ✅ | Comma-separated list (e.g., `localhost,127.0.0.1`) |
-| `GEMINI_API_KEY` | ⬜ | Reserved for a future AI integration |
-| `OLLAMA_BASE_URL` | ⬜ | Reserved for a future local AI integration |
+## Deployment
 
----
+### GitHub Pages
 
-## 📁 Project Structure
+1. Push the project to a public GitHub repository.
+2. Go to **Settings → Pages**.
+3. Select the `main` branch and the root folder.
+4. Save and open the published URL.
 
-```
-CodeAtlas/
-│
-├── frontend/                        # Dependency-free static frontend
-│   ├── index.html                   # Landing page and repository URL form
-│   ├── overview.html                # Repository details and quick insights
-│   ├── codebase.html                # Language breakdown, file tree, and previews
-│   ├── dependencies.html            # Supported manifest and package analysis
-│   ├── activity.html                # Commits, contributors, releases, and activity
-│   ├── styles.css                   # Responsive visual design
-│   ├── theme.js                     # Persistent light/dark theme toggle
-│   ├── app.js                       # Repository URL validation
-│   ├── repository.js                # GitHub API requests and report rendering
-│   ├── server.js                    # Node.js static-file development server
-│   └── robots.txt                   # Crawler access rules
-│
-├── backend/                         # Django REST Framework Backend
-│   ├── accounts/                    # Auth, User model, Profiles, Follow system
-│   │   ├── models.py                # Custom User (email login, skills, following M2M)
-│   │   ├── serializers.py           # User & auth serializers
-│   │   ├── views.py                 # Register, Login, Profile, Follow views
-│   │   └── urls.py                  # /api/auth/ routes
-│   ├── projects/                    # Repository tracking & metadata
-│   │   ├── models.py                # Project model (GitHub stats, languages, tags)
-│   │   ├── serializers.py           # Project serializers
-│   │   ├── views.py                 # CRUD + filtering views
-│   │   └── urls.py                  # /api/projects/ routes
-│   ├── community/                   # Social feed — posts, comments, likes
-│   │   ├── models.py                # Post & Comment models
-│   │   ├── serializers.py           # Feed serializers
-│   │   ├── views.py                 # Feed, CRUD, like toggle, comment views
-│   │   └── urls.py                  # /api/community/ routes
-│   ├── repopilot/                   # Django core configuration
-│   │   ├── settings.py              # App config, JWT, CORS, database
-│   │   ├── urls.py                  # Root URL router + /api/stats/
-│   │   ├── asgi.py                  # ASGI entry point
-│   │   └── wsgi.py                  # WSGI entry point
-│   ├── manage.py                    # Django CLI
-│   └── requirements.txt             # Python dependencies
-│
-├── state/                           # State diagrams (PNG)
-│
-├── Agent.md                         # AI agent behavioral contract & JSON response schema
-├── Instruction.md                   # Core development & security guidelines
-├── design.md                        # UI/UX design tokens & typography spec
-├── solution.md                      # Problem statement, personas, system architecture
-├── userflow.md                      # End-to-end user journey maps
-└── README.md                        # ← You are here
-```
+### Cloudflare Pages
 
----
+1. Connect your GitHub repository to Cloudflare Pages.
+2. Leave the build command empty.
+3. Set the output directory to `/` or the repository root.
+4. Deploy.
 
-## 🎨 Design & UI
+## Contributing
 
-CodeAtlas uses a lightweight, responsive design focused on quick repository discovery:
+Contributions are welcome. Please read `CONTRIBUTING.md` before opening a pull request. Keep changes focused, test them in a browser, and update documentation when behavior changes.
 
-- **Semantic HTML:** Search-friendly headings, navigation, descriptive metadata, and structured application data
-- **Responsive CSS:** Simple layouts that adapt to mobile and desktop screens
-- **No UI framework:** No React, component library, animation dependency, or build step
-- **Repository analyzer:** Separate overview, codebase, dependency, and activity pages with English-language context
+## License
 
----
+MIT License. Free to use, modify, and distribute.
 
-## 🔒 Security Design
+## Disclaimer
 
-Repository analysis is currently read-only and uses the public GitHub API:
-
-| Principle | Implementation |
-|---|---|
-| **Read-Only** | Does not clone, modify, or execute repository code |
-| **Public Repositories** | Private repositories are not supported |
-| **On-Demand Data** | Public repository details are requested directly from GitHub when a user submits a URL |
-| **No Repository Storage** | Repository data is held in page state and is not saved to the app database |
-
----
-
-## 📝 How It Works
-
-1. **Paste a GitHub URL** — Enter a link to a public repository.
-2. **Load its overview** — CodeAtlas reads repository metadata, language totals, README, and the default-branch tree.
-3. **Inspect the project** — Open the codebase, dependencies, and activity pages for deeper details.
-4. **Browse source** — Search file paths and open individual text files from GitHub on demand.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-Please review the [Agent.md](Agent.md) and [Instruction.md](Instruction.md) files for development guidelines and security requirements.
-
----
-
-## 📄 License
-
-This project is open source. See the [LICENSE](LICENSE) file for details.
-
----
-
-<p align="center">
-  Built with ❤️ by <a href="https://github.com/Geld-zuerst">Geld-zuerst</a>
-</p>
+Repo Health Checker is an independent project and is not affiliated with GitHub. All analysis is generated from publicly available API data and should be treated as guidance, not a definitive audit.

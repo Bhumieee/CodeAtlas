@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f8f6">
-    <meta name="description" content="Explore a GitHub repository’s languages, files, README, and project details before you clone or contribute. Free, read-only, and no account required.">
+    <meta name="description" content="Analyze any public GitHub repository and get a clear maintenance, contributor, documentation, dependency, security, and issue health report.">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CodeAtlas — Understand any GitHub repository">
-    <meta property="og:description" content="Get a clear overview of a public GitHub repository’s code, files, and project details.">
+    <meta property="og:title" content="CodeAtlas — Repository health checker">
+    <meta property="og:description" content="Check whether a public GitHub repository is actively maintained, slowing down, or likely abandoned.">
     <meta name="twitter:card" content="summary">
-    <title>CodeAtlas — Understand any GitHub repository</title>
+    <title>CodeAtlas — Repository health checker</title>
     <script src="/theme.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <script type="application/ld+json">
@@ -19,7 +19,7 @@
         "@type": "WebApplication",
         "name": "CodeAtlas",
         "applicationCategory": "DeveloperApplication",
-        "description": "Explore public GitHub repository details, languages, files, and README before you clone or contribute.",
+        "description": "Analyze public GitHub repository health from activity, contributors, docs, dependencies, security, and issues.",
         "operatingSystem": "Any"
       }
     </script>
@@ -33,22 +33,18 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#how-it-works">How it works</a>
-        <a href="#features">Features</a>
+        <a href="#features">Report areas</a>
         <a class="nav-cta" href="#analyzer">Analyze a repository <span aria-hidden="true">↗</span></a>
       </nav>
-      <button class="lamp-toggle" type="button" aria-label="Pull lamp cord to switch to dark mode" title="Pull the lamp cord to switch to dark mode">
-        <span class="lamp" aria-hidden="true"><span class="lamp-shade"></span><span class="lamp-stem"></span><span class="lamp-base"></span><span class="lamp-rope"><i></i><i></i><i></i><b></b></span></span>
-        <span class="lamp-label">PULL</span>
-      </button>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> A clearer view of open source</p>
-          <h1 id="hero-title">Get to know a codebase <span>before you dive in.</span></h1>
-          <p class="hero-description">Explore the structure, languages, and documentation of any public GitHub repository—all from one simple page.</p>
-          <a class="button button-primary hero-button" href="#analyzer">Explore a repository <span aria-hidden="true">→</span></a>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Open-source project health</p>
+          <h1 id="hero-title">Know if a repository is <span>worth your trust.</span></h1>
+          <p class="hero-description">Paste a public GitHub repository URL and get a clear report on maintenance, contributors, documentation, dependencies, security, and responsiveness.</p>
+          <a class="button button-primary hero-button" href="#analyzer">Check a repository <span aria-hidden="true">→</span></a>
           <ul class="trust-list" aria-label="About CodeAtlas">
             <li><span aria-hidden="true">✓</span> Public repositories</li>
             <li><span aria-hidden="true">✓</span> Read-only</li>
@@ -96,14 +92,14 @@
       <section class="analyzer-section" id="analyzer" aria-labelledby="analyzer-title">
         <div class="section-heading">
           <p class="eyebrow">Start exploring</p>
-          <h2 id="analyzer-title">One link. The whole picture.</h2>
-          <p>Paste a public GitHub repository URL to get a useful overview in seconds.</p>
+          <h2 id="analyzer-title">One link. A complete health report.</h2>
+          <p>Paste a public GitHub repository URL to analyze it in seconds.</p>
         </div>
         <form class="repository-form" id="repository-form" action="/overview.html" method="get">
           <label class="sr-only" for="repository-url">GitHub repository URL</label>
           <span class="input-icon" aria-hidden="true">↗</span>
           <input id="repository-url" name="repo" type="text" inputmode="url" autocomplete="url" placeholder="https://github.com/owner/repository" required>
-          <button class="button button-primary" type="submit">Analyze repository <span aria-hidden="true">→</span></button>
+          <button class="button button-primary" type="submit">Analyze health <span aria-hidden="true">→</span></button>
         </form>
         <p class="form-note">Only public GitHub repositories are supported. Your repository is never changed.</p>
         <p class="status-message" id="analysis-status" role="status" aria-live="polite"></p>
@@ -112,24 +108,24 @@
       <section class="features-section" id="features" aria-labelledby="features-title">
         <div class="section-heading">
           <p class="eyebrow">Everything in one place</p>
-          <h2 id="features-title">Less searching. More understanding.</h2>
+          <h2 id="features-title">Six views of repository health.</h2>
           <p>Get the context you need to decide what to read, use, or contribute to next.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">⌘</span>
-            <h3>See how it’s built</h3>
-            <p>Review the main languages and see the project’s top-level files.</p>
+            <h3>Activity and momentum</h3>
+            <p>See the commit trend, months since the last push or release, and whether maintenance is growing or slowing.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">▤</span>
-            <h3>Read the essentials</h3>
-            <p>Get the repository description and README without opening a stack of tabs.</p>
+            <h3>People and documentation</h3>
+            <p>Check contributor concentration and whether README, contribution, license, and setup guidance are present.</p>
           </article>
           <article class="feature-card">
             <span class="feature-icon" aria-hidden="true">↗</span>
-            <h3>Check project health</h3>
-            <p>See stars, forks, open issues, and license details at a glance.</p>
+            <h3>Security and responsiveness</h3>
+            <p>Review security-policy clues, stale issues, pull-request backlog, CI signals, and recurring warning signs.</p>
           </article>
         </div>
       </section>

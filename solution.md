@@ -1,233 +1,232 @@
-# CodeAtlas — Solution Specification
+# Solution Design: CodeAtlas
 
-## 1. Executive summary
+## 1. Overview
 
-CodeAtlas is a local-first AI codebase investigation tool for developers who need to understand unfamiliar repositories. It combines safe repository scanning, lightweight code indexing, evidence-based retrieval, local language-model explanations, and citation validation.
+Repo Health Checker is a free, client-side web application that evaluates the health of a GitHub repository. A user enters an `owner/repo` pair and receives a structured report covering maintenance activity, contributor risk, documentation quality, dependency health, security posture, and issue/PR responsiveness.
 
-Its core promise is: **understand a codebase faster, with answers you can inspect.**
+The product is intentionally serverless. All data is fetched directly from the GitHub REST API in the browser, all scoring happens in JavaScript, and reports are cached in localStorage. This keeps hosting costs at zero and makes the project easy to run, audit, and deploy.
 
-The MVP is intentionally read-only. It does not modify project files or execute repository code.
+## 2. Goals
 
-## 2. Problem statement
+- Provide an instant, understandable health verdict for any public repository.
+- Surface takeover risks such as contributor concentration and abandoned maintenance.
+- Highlight security and documentation gaps that are easy to miss.
+- Remain fully free to host and operate.
+- Work without a build step or backend.
 
-Developers often inherit repositories with incomplete documentation, unfamiliar conventions, or unclear module boundaries. They must manually locate entry points, search symbols, follow imports, and inspect many files before they can confidently make a change.
+## 3. Non-Goals
 
-General-purpose AI assistants may provide plausible but unsupported answers, and hosted tools may be unsuitable for proprietary code or privacy-sensitive projects.
+- Replacing professional security audits or static analysis platforms.
+- Scanning private repositories without explicit authentication.
+- Providing real-time monitoring or alerting in the first version.
+- Supporting non-GitHub platforms such as GitLab or Bitbucket.
 
-## 3. Proposed solution
+## 4. Architecture
 
-CodeAtlas indexes eligible source files locally, retrieves the most relevant excerpts for a developer's question, and asks a compatible local open-weight model to explain those excerpts. It validates every displayed citation against the indexed source and exposes the evidence beside the answer.
+The application follows a simple three-layer client-side architecture:
 
-### Value proposition
-
-- Reduce manual exploration of unfamiliar code.
-- Keep repository contents local when the full configured workflow is local.
-- Make answers inspectable through file and line citations.
-- Provide useful search and browsing even without an AI model.
-- Generate repeatable repository and investigation reports.
-
-## 4. Target users and use cases
-
-### Primary users
-- Freelancers taking over existing client code.
-- Small software agencies onboarding developers.
-- Developers contributing to open-source projects.
-- Maintainers documenting code and investigating bugs.
-
-### MVP use cases
-1. “Where is authentication implemented?”
-2. “Which files call this function?”
-3. “What happens when this input is invalid?”
-4. “Where should I begin to understand this feature?”
-5. “Create an overview of the repository structure.”
-
-The MVP should not promise complete call-graph analysis, exhaustive vulnerability detection, or autonomous bug fixing.
-
-## 5. Functional requirements
-
-### FR-1: Repository selection
-- Accept a local directory path.
-- Validate that it exists and can be read.
-- Display useful errors for invalid paths.
-
-### FR-2: Safe scanning
-- Traverse supported source and documentation files.
-- Exclude sensitive files, generated files, dependencies, binaries and oversized files.
-- Avoid following symlinks outside the repository.
-- Report scan counts and exclusions.
-
-### FR-3: Indexing
-- Store repository-relative path, language, text and line metadata.
-- Provide a lightweight in-memory index for the MVP.
-- Avoid executing or importing repository code.
-
-### FR-4: Search
-- Search code using exact identifiers and keyword matching.
-- Rank relevant results.
-- Display source excerpts with valid line numbers.
-
-### FR-5: AI Q&A
-- Use a local Ollama endpoint by default.
-- Retrieve relevant excerpts before constructing the prompt.
-- Return a structured explanation, citations and limitations.
-- Handle missing model, timeout and malformed response states.
-
-### FR-6: Citation validation
-- Validate file path and line range against indexed content.
-- Reject citations that do not resolve to real source.
-- Display source excerpts beside answers.
-
-### FR-7: Export
-- Generate Markdown repository summaries and investigation reports.
-- Include the question, answer, validated citations and limitations.
-- Keep exports user-initiated.
-
-## 6. Non-functional requirements
-
-- **Privacy:** no external LLM API required for the default MVP workflow.
-- **Safety:** repository content is read-only and treated as untrusted input.
-- **Reliability:** search works if the model is unavailable.
-- **Transparency:** unsupported claims and skipped files are disclosed.
-- **Maintainability:** modules have clear boundaries and unit tests.
-- **Portability:** support Windows, Linux and macOS where dependencies permit.
-- **Accessibility:** keyboard focus, readable contrast, and labels for controls.
-
-## 7. Architecture
-
-```mermaid
-flowchart TD
-    UI[Streamlit UI] --> SC[Repository Scanner]
-    SC --> IX[File Indexer]
-    IX --> IDX[In-memory Index]
-    UI --> SR[Search and Retrieval]
-    IDX --> SR
-    SR --> CTX[Bounded Source Context]
-    CTX --> AI[Local Ollama Model]
-    AI --> VAL[Citation and Schema Validator]
-    IDX --> VAL
-    VAL --> OUT[Answer + Evidence + Limitations]
-    OUT --> UI
-    IDX --> EXP[Markdown Export]
-    OUT --> EXP
+```text
+User Interface (HTML/CSS)
+        |
+        v
+Application Logic (JavaScript modules)
+        |
+        v
+GitHub REST API
 ```
 
-### Data flow
-1. The user chooses a repository root.
-2. The scanner resolves and validates paths.
-3. Eligible files are indexed with line metadata.
-4. Search retrieves relevant excerpts.
-5. The local model receives the question and bounded excerpts.
-6. The validator checks response schema and source references.
-7. The UI displays the answer and evidence.
-8. The user may export a report.
+## Project Structure
 
-## 8. Data model
+```text
+repo-health-checker/
+├── index.html              ← landing page + repo URL input
+├── report.html             ← full report with tabs
+├── dashboard.html          ← recent scans (optional)
+├── css/
+│   ├── base.css            ← reset, variables, typography
+│   ├── layout.css          ← navbar, footer, grid, containers
+│   ├── components.css      ← cards, badges, tables, tabs
+│   └── responsive.css      ← mobile breakpoints
+├── js/
+│   ├── main.js             ← entry point, page detection
+│   ├── router.js           ← tab switching + hash routing
+│   ├── state.js            ← current repo, loading, error state
+│   ├── storage.js          ← localStorage history
+│   ├── utils.js            ← date formatting, number formatting
+│   │
+│   ├── api/
+│   │   ├── client.js       ← shared fetch wrapper + error handling
+│   │   ├── endpoints.js    ← all GitHub API URLs
+│   │   ├── repo.js
+│   │   ├── languages.js
+│   │   ├── commits.js
+│   │   ├── releases.js
+│   │   ├── contributors.js
+│   │   ├── contents.js
+│   │   ├── issues.js
+│   │   └── pulls.js
+│   │
+│   ├── analysis/
+│   │   ├── verdict.js
+│   │   ├── momentum.js
+│   │   ├── busFactor.js
+│   │   ├── docsQuality.js
+│   │   ├── dependencyHealth.js
+│   │   ├── security.js
+│   │   ├── issueHealth.js
+│   │   └── score.js
+│   │
+│   └── ui/
+│       ├── renderSnapshot.js
+│       ├── renderActivity.js
+│       ├── renderContributors.js
+│       ├── renderDocs.js
+│       ├── renderHealth.js
+│       ├── renderSecurity.js
+│       ├── renderIssues.js
+│       └── renderScore.js
+├── assets/
+│   ├── favicon.svg
+│   └── logo.svg
+└── README.md
+```
 
-### Indexed file
-- `relative_path`: repository-relative path.
-- `language`: detected language or file type.
-- `line_count`: total number of lines.
-- `content`: eligible source text in memory.
-- `indexed_at`: timestamp for the current session, if needed.
+### Layer 1: Presentation
 
-### Search result
-- `relative_path`
-- `start_line`
-- `end_line`
-- `excerpt`
-- `score` or ranking signal
+HTML pages provide the structure, CSS handles layout and theming, and JavaScript renders dynamic content into containers. The report page uses tabs so all seven analysis categories live on one page instead of seven separate pages.
 
-### Investigation response
-- `answer`
-- `citations[]`
-- `limitations[]`
-- `confidence`: `high`, `medium`, or `low`
+### Layer 2: Application Logic
 
-The confidence value is advisory model output, not a calibrated probability. Citation validation must be performed independently by application code.
+- `js/api/` contains one module per GitHub endpoint group.
+- `js/analysis/` converts raw API data into scores, labels, and warnings.
+- `js/ui/` renders each report section as HTML.
+- `js/state.js` holds the current repository and loading state.
+- `js/storage.js` saves recent scans in localStorage.
 
-## 9. Product and business model
+### Layer 3: External Data
 
-### Free local tier
-- Repository browsing and search.
-- Local AI explanations.
-- Evidence citations.
-- Basic Markdown exports.
+The GitHub REST API supplies repository metadata, language breakdown, contributors, commits, releases, repository contents, issues, and pull requests. The API supports CORS, so browser requests work without a proxy.
 
-### Potential paid tier, subject to validation
-- Agency-branded onboarding reports.
-- Reusable documentation templates.
-- Advanced dependency and impact maps.
-- Team workflows and integrations.
-- Larger-repository indexing improvements.
+## 5. Page Structure
 
-Do not build billing before testing whether users will pay for the workflow. The strongest initial validation is a small number of developers using CodeAtlas on real, authorized repositories and reporting whether it saves time.
-
-## 10. MVP scope and exclusions
-
-### Included
-- Local repository scanner.
-- Keyword search and line-numbered excerpts.
-- Local AI integration.
-- Citation validation.
-- Streamlit UI.
-- Markdown export.
-- Automated tests and documentation.
-
-### Excluded from initial release
-- Autonomous code modifications.
-- Shell command execution by the model.
-- Hosted accounts or billing.
-- Mandatory cloud APIs.
-- IDE plugins.
-- Guaranteed vulnerability detection.
-- Full semantic indexing of very large repositories.
-
-## 11. Risks and mitigations
-
-| Risk | Mitigation |
+| Page | Purpose |
 |---|---|
-| AI hallucination | Retrieval-grounded prompts and citation validation |
-| Prompt injection in repository text | Treat repository content as untrusted evidence, not instructions |
-| Secret exposure | Exclusion rules, bounded scanning, no raw source logging |
-| Slow indexing | File-size/count limits; measure before optimizing |
-| Model unavailable | Search remains functional and setup guidance is shown |
-| Weak small-model reasoning | Evaluate on known questions and disclose limitations |
-| Incorrect line references | Validate ranges against indexed source and show original excerpt |
-| Misleading privacy claim | Document all network behavior and avoid unsupported “fully offline” claims |
+| `index.html` | Landing page, value proposition, repo URL input |
+| `report.html` | Full health report with seven tabs |
+| `dashboard.html` | Recent scans stored locally |
 
-## 12. Evaluation plan
+### Report Tabs
 
-Prepare a small test repository with known answers. Create a fixed set of questions and expected supporting files.
+1. **Snapshot** — languages, stars, forks, watchers, license, fork status, created date, last push, default branch, size, verdict
+2. **Activity** — commit trend, months since last commit, release cadence, momentum label
+3. **Contributors** — contributor count, top-contributor share, bus-factor warning, author activity
+4. **Docs** — README quality, CONTRIBUTING, LICENSE, architecture docs, env examples, time-to-first-run
+5. **Health** — outdated dependencies, CVE signals, tests, CI, lint config, large files
+6. **Security** — committed secrets, vulnerable dependencies, security policy, branch protection
+7. **Issues & PRs** — open/closed counts, stale issues, close time, PR backlog, review wait, bug themes
 
-Track:
-- Whether the correct file appears in retrieved results.
-- Whether citation paths and line ranges are valid.
-- Whether answers are supported by the cited excerpts.
-- How often the system correctly admits insufficient evidence.
-- End-to-end latency on the target machine.
-- Whether the user can complete the main flow without instructions.
+## 6. Data Flow
 
-Report measured results only; do not invent accuracy or productivity statistics.
+1. User submits `owner/repo` on the landing page.
+2. The app validates the format and redirects to `report.html?repo=owner/repo`.
+3. `main.js` reads the query string and calls `fetchReport(owner, repo)`.
+4. API modules request data in parallel with `Promise.all`.
+5. Analysis modules compute individual scores and labels.
+6. `score.js` combines them into a final report object.
+7. UI render functions populate each tab.
+8. The report is cached in localStorage for repeat visits.
 
-## 13. Release acceptance criteria
+## 7. GitHub API Endpoints
 
-- The documented app command starts successfully.
-- A user can scan a sample repository.
-- Search returns relevant excerpts and accurate line numbers.
-- Local AI answers a supported question using retrieved context.
-- Invalid citations are rejected.
-- Model failure does not disable search.
-- Tests pass and README instructions work on a clean environment.
-- Demo contains no proprietary code or secrets.
-- Model and project licenses are documented.
+| Data | Endpoint |
+|---|---|
+| Repository metadata | `GET /repos/{owner}/{repo}` |
+| Languages | `GET /repos/{owner}/{repo}/languages` |
+| Contributors | `GET /repos/{owner}/{repo}/contributors` |
+| Commits | `GET /repos/{owner}/{repo}/commits` |
+| Releases | `GET /repos/{owner}/{repo}/releases` |
+| Repository contents | `GET /repos/{owner}/{repo}/contents/{path}` |
+| Issues | `GET /repos/{owner}/{repo}/issues` |
+| Pull requests | `GET /repos/{owner}/{repo}/pulls` |
 
-## 14. Roadmap
+All endpoints are public for public repositories. Authenticated requests receive a much higher rate limit than anonymous requests.
 
-### MVP
-Scanner, search, local AI Q&A, evidence validation, export, tests and documentation.
+## 8. Scoring Model
 
-### Next
-Symbol-aware parsing, import/reference navigation, improved retrieval, persistent local index and richer repository summaries.
+Each category produces a score from 0 to 100. The final health score is a weighted average.
 
-### Later
-IDE integration, team knowledge workflows, agency reporting, repository comparisons and paid features after user validation.
+| Category | Weight |
+|---|---|
+| Activity and momentum | 25% |
+| Contributors and bus factor | 20% |
+| Documentation | 15% |
+| Code and dependency health | 15% |
+| Security | 15% |
+| Issues and pull requests | 10% |
+
+### Verdict Rules
+
+- **Actively maintained** — commit within the last 3 months and a recent release.
+- **Slowing down** — last commit between 3 and 12 months ago, or declining commit trend.
+- **Likely abandoned** — no commit for more than 12 months and no active maintainer.
+
+### Momentum Rules
+
+- **Growing** — commit volume in the last 6 months exceeds the previous 6 months.
+- **Stable** — commit volume is within a small variance band.
+- **Declining** — commit volume has dropped significantly.
+
+### Bus Factor
+
+Calculate the share of commits from the top contributor:
+
+```text
+top_share = top_contributor_commits / total_commits
+```
+
+- Below 50% — healthy distribution.
+- 50% to 75% — moderate concentration.
+- Above 75% — high risk; display a warning such as "One contributor accounts for 78% of commits."
+
+## 9. Security and Privacy
+
+- No user data is sent to a third-party server.
+- GitHub tokens, if used, are stored only in memory or localStorage and never transmitted elsewhere.
+- All rendering must escape API-provided text before inserting it into the DOM to prevent cross-site scripting.
+- The app should clearly state that security findings are advisory and not a substitute for a professional audit.
+
+## 10. Error Handling
+
+- Invalid repo format — inline validation message.
+- Repository not found — friendly 404 state.
+- Rate limit exceeded — explain the limit and suggest signing in with a token.
+- Partial API failure — render available sections and mark failed sections as unavailable.
+- Network offline — show a retry option and use cached data if present.
+
+## 11. Performance
+
+- Fetch independent endpoints in parallel.
+- Cache reports in localStorage with a timestamp.
+- Lazy-render inactive tabs.
+- Limit commit and issue requests with pagination parameters.
+- Use SVG or a lightweight chart library to avoid heavy dependencies.
+
+## 12. Free Hosting and Limits
+
+- **GitHub Pages** or **Cloudflare Pages** can host the static files for free.
+- **Unauthenticated GitHub API** allows 60 requests per hour per IP.
+- **Authenticated GitHub API** allows 5,000 requests per hour per user.
+- **localStorage** avoids the need for a database, but data is limited to the user's browser.
+
+## 13. Future Improvements
+
+- GitHub OAuth for private repositories and higher rate limits.
+- Export report as PDF or JSON.
+- Compare two repositories side by side.
+- Historical score tracking with an optional free database.
+- Support for GitLab and Bitbucket.
+- Automated dependency CVE lookup through OSV or GitHub Advisory data.
+
+## 14. Conclusion
+
+The vanilla HTML, CSS, and JavaScript approach keeps the project accessible while still covering every requested feature. By separating API access, analysis logic, and rendering, the codebase remains easy to test, extend, and maintain without introducing build tools or paid infrastructure.

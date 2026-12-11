@@ -6,7 +6,11 @@ if (form) {
 
   form.addEventListener("submit", (event) => {
     const value = input.value.trim();
-    const normalized = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    const normalized = /^https?:\/\//i.test(value)
+      ? value
+      : /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value)
+        ? `https://github.com/${value}`
+        : `https://${value}`;
     let url;
 
     try {
@@ -31,6 +35,9 @@ if (form) {
       status.classList.add("error");
       return;
     }
-    input.value = value;
+    event.preventDefault();
+    status.textContent = "Preparing repository health report…";
+    status.classList.remove("error");
+    window.location.href = `/report.html?repo=${encodeURIComponent(`${owner}/${repository}`)}`;
   });
 }
