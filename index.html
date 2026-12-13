@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeAtlas — GitHub Repository Health Checker</title>
+  <meta name="description" content="Free client-side GitHub repository health checker covering maintenance, bus factor, documentation, dependencies, security, and issue responsiveness." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="landing">
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html" aria-label="CodeAtlas home">
+        <img src="assets/logo.svg" alt="CodeAtlas" />
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="index.html">Analyze</a>
+        <a class="nav-link" href="dashboard.html">Recent Scans</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="token-btn" class="btn btn-secondary btn-sm">GitHub Token</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero">
+        <span class="hero-eyebrow">100% Client-Side &bull; Zero Backend &bull; Direct GitHub REST API</span>
+        <h1>Know if a GitHub repo is healthy before you depend on it.</h1>
+        <p class="hero-subtitle">
+          Enter any public <code>owner/repo</code> or GitHub URL to get an instant health verdict across maintenance momentum, bus factor, documentation, dependency signals, security posture, and issue responsiveness.
+        </p>
+
+        <div class="hero-card">
+          <form id="repo-form" class="repo-form" novalidate>
+            <label for="repo-input" class="text-sm"><strong>Repository</strong></label>
+            <div class="input-row">
+              <input
+                id="repo-input"
+                name="repo"
+                type="text"
+                class="input mono"
+                placeholder="e.g. facebook/react or https://github.com/facebook/react"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="submit" class="btn btn-primary">Analyze Repo</button>
+            </div>
+            <div id="repo-error" class="inline-error hidden" role="alert"></div>
+            <div class="sample-chips">
+              <span>Try an example:</span>
+              <button type="button" class="chip" data-repo="facebook/react">facebook/react</button>
+              <button type="button" class="chip" data-repo="vuejs/core">vuejs/core</button>
+              <button type="button" class="chip" data-repo="pallets/flask">pallets/flask</button>
+              <button type="button" class="chip" data-repo="sindresorhus/is">sindresorhus/is</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="recent-preview" class="section-block hidden" aria-labelledby="recent-heading">
+        <div class="split-between section-heading">
+          <h2 id="recent-heading">Recent Local Scans</h2>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">View all scans &rarr;</a>
+        </div>
+        <div id="recent-preview-grid" class="grid-3"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="categories-heading">
+        <div class="section-heading">
+          <h2 id="categories-heading">Six Weighted Health Signals</h2>
+          <p class="text-secondary">All scoring runs locally in your browser using public GitHub REST API endpoints.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Activity &amp; Momentum</h3>
+              <span class="badge badge-info">25%</span>
+            </div>
+            <p class="text-sm">Evaluates recent commit recency, 6-month trend direction, and release cadence to produce an active, slowing, or abandoned verdict.</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Contributors &amp; Bus Factor</h3>
+              <span class="badge badge-info">20%</span>
+            </div>
+            <p class="text-sm">Measures contributor distribution and surfaces single-maintainer concentration risks before a project stalls.</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Documentation Quality</h3>
+              <span class="badge badge-info">15%</span>
+            </div>
+            <p class="text-sm">Checks README clarity, setup instructions, LICENSE, CONTRIBUTING, architecture docs, and environment examples.</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Code &amp; Dependency Health</h3>
+              <span class="badge badge-info">15%</span>
+            </div>
+            <p class="text-sm">Inspects manifest/lockfiles, test suites, CI workflows, linter configs, and oversized repository artifacts.</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Security Posture</h3>
+              <span class="badge badge-info">15%</span>
+            </div>
+            <p class="text-sm">Flags potential committed secret files, missing <code>SECURITY.md</code> policies, Dependabot configuration, and advisory signals.</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              <h3 class="card-title">Issues &amp; Pull Requests</h3>
+              <span class="badge badge-info">10%</span>
+            </div>
+            <p class="text-sm">Analyzes open/closed issue balance, stale backlog, median close times, PR review wait, and recurring bug themes.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CodeAtlas &mdash; Static, serverless GitHub repository health analyzer.</span>
+      <span>Findings are advisory heuristics, not a professional security audit.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

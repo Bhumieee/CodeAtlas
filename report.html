@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repository Report — CodeAtlas</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="report">
+  <header class="site-header">
+    <div class="container navbar">
+      <a class="brand" href="index.html" aria-label="CodeAtlas home">
+        <img src="assets/logo.svg" alt="CodeAtlas" />
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link" href="index.html">Analyze</a>
+        <a class="nav-link" href="dashboard.html">Recent Scans</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" id="token-btn" class="btn btn-secondary btn-sm">GitHub Token</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="card" style="margin-bottom: 1.25rem;" aria-label="Analyze another repository">
+        <form id="report-search-form" class="repo-form" novalidate>
+          <div class="input-row">
+            <label for="report-search-input" class="sr-only">Repository owner/repo</label>
+            <input
+              id="report-search-input"
+              type="text"
+              class="input mono"
+              placeholder="owner/repo or GitHub URL"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="btn btn-primary">Analyze</button>
+          </div>
+          <div id="report-search-error" class="inline-error hidden" role="alert"></div>
+        </form>
+      </section>
+
+      <div id="report-loading" class="loading-box hidden" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong>Analyzing repository&hellip;</strong>
+          <p class="text-sm text-muted">Fetching metadata, commits, contributors, contents, issues, and pull requests from GitHub.</p>
+        </div>
+      </div>
+
+      <div id="report-alert" class="hidden" style="margin-bottom: 1.25rem;" role="alert"></div>
+
+      <div id="report-content" class="hidden">
+        <section id="report-header" class="report-header"></section>
+        <section id="score-banner" aria-label="Overall health score"></section>
+
+        <div class="report-tabs-shell">
+          <div class="tabs" role="tablist" aria-label="Report sections">
+            <button type="button" class="tab-btn" role="tab" id="tab-snapshot" data-tab="snapshot" aria-controls="panel-snapshot" aria-selected="true">Snapshot</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-activity" data-tab="activity" aria-controls="panel-activity" aria-selected="false">Activity</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-contributors" data-tab="contributors" aria-controls="panel-contributors" aria-selected="false">Contributors</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-docs" data-tab="docs" aria-controls="panel-docs" aria-selected="false">Docs</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-health" data-tab="health" aria-controls="panel-health" aria-selected="false">Health</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-security" data-tab="security" aria-controls="panel-security" aria-selected="false">Security</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-issues" data-tab="issues" aria-controls="panel-issues" aria-selected="false">Issues &amp; PRs</button>
+          </div>
+        </div>
+
+        <section id="panel-snapshot" class="tab-panel active" role="tabpanel" aria-labelledby="tab-snapshot" data-tab-panel="snapshot"></section>
+        <section id="panel-activity" class="tab-panel" role="tabpanel" aria-labelledby="tab-activity" data-tab-panel="activity"></section>
+        <section id="panel-contributors" class="tab-panel" role="tabpanel" aria-labelledby="tab-contributors" data-tab-panel="contributors"></section>
+        <section id="panel-docs" class="tab-panel" role="tabpanel" aria-labelledby="tab-docs" data-tab-panel="docs"></section>
+        <section id="panel-health" class="tab-panel" role="tabpanel" aria-labelledby="tab-health" data-tab-panel="health"></section>
+        <section id="panel-security" class="tab-panel" role="tabpanel" aria-labelledby="tab-security" data-tab-panel="security"></section>
+        <section id="panel-issues" class="tab-panel" role="tabpanel" aria-labelledby="tab-issues" data-tab-panel="issues"></section>
+
+        <aside class="advisory-note">
+          <strong>Advisory Notice:</strong> CodeAtlas computes heuristics from public GitHub REST API metadata directly in your browser. Security and dependency signals are advisory only and are not a substitute for a professional security audit or static analysis suite.
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CodeAtlas &mdash; Client-side GitHub Repository Health Checker.</span>
+      <span>Reports are cached locally in your browser's <code>localStorage</code>.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
