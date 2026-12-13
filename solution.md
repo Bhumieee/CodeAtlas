@@ -100,6 +100,7 @@ HTML pages provide the structure, CSS handles layout and theming, and JavaScript
 - `js/api/` contains one module per GitHub endpoint group.
 - `js/analysis/` converts raw API data into scores, labels, and warnings.
 - `js/ui/` renders each report section as HTML.
+- `js/ui/renderHealth.js` displays release notes and builds a copyable upgrade prompt from the report's findings.
 - `js/state.js` holds the current repository and loading state.
 - `js/storage.js` saves recent scans in localStorage.
 
@@ -121,9 +122,11 @@ The GitHub REST API supplies repository metadata, language breakdown, contributo
 2. **Activity** — commit trend, months since last commit, release cadence, momentum label
 3. **Contributors** — contributor count, top-contributor share, bus-factor warning, author activity
 4. **Docs** — README quality, CONTRIBUTING, LICENSE, architecture docs, env examples, time-to-first-run
-5. **Health** — outdated dependencies, CVE signals, tests, CI, lint config, large files
+5. **Health** — tests, CI, linting, dependency pinning, lockfiles, large files, and recent releases with their notes
 6. **Security** — committed secrets, vulnerable dependencies, security policy, branch protection
 7. **Issues & PRs** — open/closed counts, stale issues, close time, PR backlog, review wait, bug themes
+
+The Health tab lists up to 20 recent published GitHub releases with their notes. Its copyable upgrade prompt gathers failed checks and risks across maintenance, contributors, documentation, dependencies, security, and issues/PRs. It includes incomplete scan information and the latest stable release when available, but does not repeat the repository name or URL. The prompt asks a coding assistant to verify findings, make codebase-actionable changes, and recommend maintainer actions for anything that cannot be fixed locally.
 
 ## 6. Data Flow
 
@@ -132,8 +135,8 @@ The GitHub REST API supplies repository metadata, language breakdown, contributo
 3. `main.js` reads the query string and calls `fetchReport(owner, repo)`.
 4. API modules request data in parallel with `Promise.all`.
 5. Analysis modules compute individual scores and labels.
-6. `score.js` combines them into a final report object.
-7. UI render functions populate each tab.
+6. `score.js` combines the results into a report object and retains recent release notes.
+7. UI render functions populate each tab; the Health renderer builds its upgrade prompt from the report findings.
 8. The report is cached in localStorage for repeat visits.
 
 ## 7. GitHub API Endpoints

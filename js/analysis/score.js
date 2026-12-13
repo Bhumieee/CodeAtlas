@@ -56,6 +56,21 @@ export function buildHealthReport({
   });
   const issueHealth = analyzeIssueHealth(issues, pulls, repo);
   const verdict = analyzeVerdict(repo, momentum, busFactor);
+  const recentReleases = [...(Array.isArray(releases) ? releases : [])]
+    .filter((release) => release && !release.draft)
+    .sort(
+      (a, b) =>
+        new Date(b.published_at || b.created_at).getTime() -
+        new Date(a.published_at || a.created_at).getTime()
+    )
+    .map((release) => ({
+      tag: release.tag_name || '',
+      title: release.name || '',
+      publishedAt: release.published_at || release.created_at || null,
+      htmlUrl: release.html_url || '',
+      body: release.body || '',
+      prerelease: Boolean(release.prerelease)
+    }));
 
   const weighted =
     momentum.score * SCORE_WEIGHTS.activity +
@@ -114,6 +129,7 @@ export function buildHealthReport({
     busFactor,
     docs,
     dependencyHealth,
+    recentReleases,
     security,
     issueHealth,
     partialErrors

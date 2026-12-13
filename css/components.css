@@ -352,6 +352,62 @@ tbody tr:last-child td {
   font-size: 0.9rem;
 }
 
+.release-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.release-item {
+  padding: 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.release-title {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+}
+
+.release-notes {
+  margin-top: 0.65rem;
+  font-size: 0.86rem;
+}
+
+.release-notes summary {
+  color: var(--accent-hover);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.release-body {
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.upgrade-prompt {
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.upgrade-prompt .card-header {
+  margin-bottom: 0.65rem;
+}
+
+.upgrade-prompt-text {
+  display: block;
+  min-height: 8rem;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
 .lang-bar {
   display: flex;
   height: 10px;
