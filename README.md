@@ -7,7 +7,7 @@ The app is built with plain HTML, CSS, and JavaScript. It runs entirely in the b
 ## What you can do
 
 - **Analyze a repository:** Start from the landing page, enter a public GitHub repository, or use one of the sample repositories.
-- **Explore a detailed report:** Review the repository snapshot and switch between tabs for activity, contributors, documentation, code and dependencies, security, and issues or pull requests.
+- **Explore a detailed report:** Review the repository snapshot and switch between tabs for activity, contributors, documentation, code and dependencies, security, and issues or pull requests. The Health tab brings up to 20 recent release notes together and provides a copyable upgrade prompt containing the scan's reported risks and failed checks. The prompt does not repeat the repository name or URL.
 - **See how the score is formed:** Each category has its own score and weight; the overall score is the weighted combination of the six category scores. The report also includes a maintenance verdict and supporting signals.
 - **Return to previous scans:** CodeAtlas saves up to 20 recent reports in your browser's `localStorage`. The Recent Scans page lets you reopen saved reports, start another scan, or clear the local history.
 - **Optionally raise GitHub API limits:** You can save a GitHub personal access token in your browser. The app uses it only for requests to GitHub's API.
@@ -28,7 +28,7 @@ These are heuristic indicators based on information available through GitHub's p
 ## Pages
 
 - **Analyze** (`index.html`) — Enter a repository and see the tool's coverage and sample inputs.
-- **Repository report** (`report.html`) — Browse the generated score and report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues & PRs.
+- **Repository report** (`report.html`) — Browse the generated score and report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues & PRs. Health includes recent published releases, their notes, and an upgrade prompt populated from maintenance, documentation, dependency, security, and issue/PR findings. Incomplete scan data is noted in the prompt.
 - **Recent Scans** (`dashboard.html`) — Reopen reports stored in this browser or clear the saved scan history.
 
 ## Run locally
