@@ -1,5 +1,7 @@
 # CodeAtlas
 
+A browser-based health check for any public GitHub repository.
+
 CodeAtlas is a free, browser-based tool for getting a quick picture of a public GitHub repository's health before you adopt it, contribute to it, or build on top of it. Enter a repository as `owner/repo` or paste its GitHub URL to generate a report with an overall score, a maintenance verdict, and details behind six weighted health signals.
 
 The app is built with plain HTML, CSS, and JavaScript. It runs entirely in the browser, fetches repository data from the GitHub REST API, and does not require an application server, database, build step, or third-party analytics service.
@@ -31,6 +33,16 @@ These are heuristic indicators based on information available through GitHub's p
 - **Repository report** (`report.html`) — Browse the generated score and report tabs: Snapshot, Activity, Contributors, Docs, Health, Security, and Issues & PRs. Health includes recent published releases, their notes, and an upgrade prompt populated from maintenance, documentation, dependency, security, and issue/PR findings. Incomplete scan data is noted in the prompt.
 - **Recent Scans** (`dashboard.html`) — Reopen reports stored in this browser or clear the saved scan history.
 
+## Project structure
+
+- `index.html`, `report.html`, `dashboard.html`: the three pages, analyze, report and recent scans.
+- `css/`: base, layout, component and responsive styles.
+- `js/main.js`, `js/router.js`, `js/state.js`: page wiring, tab routing and app state.
+- `js/api/`: one small wrapper per GitHub REST endpoint the scan calls.
+- `js/analysis/`: one module per health signal, plus `score.js` for the weights and overall score, and `verdict.js` for the maintenance verdict.
+- `js/ui/`: one renderer per report tab.
+- `js/storage.js`: the localStorage cache for saved reports and the optional token.
+
 ## Run locally
 
 CodeAtlas uses native JavaScript ES modules, so open it through a local HTTP server rather than directly as a `file://` URL. From the project directory, run:
@@ -56,3 +68,7 @@ The site consists of static files and can be deployed to GitHub Pages, Cloudflar
 ## Advisory notice
 
 CodeAtlas is intended for exploration and comparison, not as a definitive measure of project quality. Its security and dependency findings are advisory heuristics—not vulnerability scanning, static analysis, or a substitute for reviewing the source code or obtaining a professional security audit.
+
+## Credits
+
+Built by Bhumika and Harsh Tiwari.
